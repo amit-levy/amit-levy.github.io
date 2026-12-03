@@ -605,6 +605,9 @@
         .pub-link:hover { opacity: 0.7; }
         .pub-link.pdf::before { content: "📥"; }
         .pub-link.web::before { content: "↗"; }
+        /* Open access: the orange open-lock symbol */
+        .pub-link.oa::before { content: ''; display: inline-block; width: 10px; height: 15px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M5 15V8.5a5 5 0 0 1 10 0V11' fill='none' stroke='%23F68212' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='21' r='6.8' fill='none' stroke='%23F68212' stroke-width='3.2'/%3E%3Ccircle cx='10' cy='21' r='2.3' fill='%23F68212'/%3E%3C/svg%3E") no-repeat center / contain; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
         .award-tags { display: flex; flex-wrap: wrap; gap: 8px; }
         .pub-award-tag { display: inline-block; margin-top: 12px; font-size: 0.75rem; background: #fef3c7; padding: 6px 14px; border-radius: 4px; color: #92400e; font-weight: 700; margin-right: 10px; text-transform: uppercase; letter-spacing: 1px; }
@@ -959,7 +962,7 @@
                     <h4>Whose Jewish History is it Anyway? Ideology and Practice in the Study of the Jewish Communities from the Islamic World in Nascent Israel</h4>
                     <p>(co-authored with Hanan Harif). Journal of Modern Jewish Studies 24, no. 2: 368–92.</p>
                     <div class="pub-links">
-                        <a href="https://www.tandfonline.com/doi/full/10.1080/14725886.2025.2462317" target="_blank" rel="noopener" class="pub-link web">Read here (Open Access)</a>
+                        <a href="https://www.tandfonline.com/doi/full/10.1080/14725886.2025.2462317" target="_blank" rel="noopener" class="pub-link oa" title="Open Access">Read here<span class="sr-only"> (Open Access)</span></a>
                     </div>
                 </div>
             </div>
@@ -969,7 +972,7 @@
                     <h4>‘Send my regards to those working on the al-Balādhurī manuscript’: The Study of Arabic and Islam in Interwar Jerusalem as Intellectual Common Ground</h4>
                     <p>In Rachel Mairs et al. (eds.), Colonial Vocabularies: Teaching and Learning Arabic in Europe (Amsterdam: Amsterdam University Press), 159–86.</p>
                     <div class="pub-links">
-                        <a href="https://www.jstor.org/content/oa_chapter_edited/jj.24215737.11?seq=1" target="_blank" rel="noopener" class="pub-link web">Read here (Open Access)</a>
+                        <a href="https://www.jstor.org/content/oa_chapter_edited/jj.24215737.11?seq=1" target="_blank" rel="noopener" class="pub-link oa" title="Open Access">Read here<span class="sr-only"> (Open Access)</span></a>
                     </div>
                 </div>
             </div>
