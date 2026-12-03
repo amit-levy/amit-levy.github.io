@@ -681,6 +681,20 @@
             .hero h1, .hero p { animation: none; opacity: 1; transform: none; }
         }
 
+
+        /* Book reviews: a compact, expandable list */
+        .pub-reviews { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+        .pub-reviews summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+        .pub-reviews summary::-webkit-details-marker { display: none; }
+        .pub-reviews summary::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s; }
+        .pub-reviews[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+        .pub-reviews ul { list-style: none; margin: 10px 0 0; padding-left: 18px; border-left: 2px solid var(--sand); }
+        .pub-reviews li { margin: 5px 0; line-height: 1.5; }
+        .pub-reviews li strong { color: var(--primary); font-weight: 600; }
+        .pub-reviews li a { color: var(--accent); font-weight: 600; text-decoration: none; margin-left: 4px; }
+        .pub-reviews li a::after { content: ' ↗'; }
+        .pub-reviews li a:hover { text-decoration: underline; }
+
         /* Profile links shown as small logos */
         .social-icons { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; }
         .social-icons a { display: inline-flex; color: var(--muted); transition: color 0.3s, transform 0.3s; }
@@ -853,15 +867,18 @@
                 <h4>A New Orient: From German Scholarship to Middle Eastern Studies in Israel</h4>
                 <p>Waltham, MA: Brandeis University Press. (Revised and updated English edition).</p>
                 <span class="pub-award-tag">Jordan Schnitzer First Book Publication Award (AJS)</span>
-                <div class="pub-review">Reviewed by Sabine Mangold-Will for Revue d’histoire des sciences humaines 47 (2026): 241–44.</div>
-                <div class="pub-review">Reviewed by Nora Derbal for Die Welt des Islams 46 (2026).</div>
-                <div class="pub-review">Reviewed by Abraham Rubin for AJS Review 50, no. 1 (2026): 237–39.</div>
-                <div class="pub-review">Reviewed by Lior Sternfeld for Journal of Israeli History (2026).</div>
-                <div class="pub-review">Reviewed by Arie Dubnov for the George L. Mosse Program in History Blog (2026).</div>
+                <details class="pub-reviews">
+                    <summary>5 reviews</summary>
+                    <ul>
+                        <li><strong>Sabine Mangold-Will</strong>, <em>Revue d’histoire des sciences humaines</em> 47 (2026): 241–44 <a href="https://journals.openedition.org/rhsh/12132?lang=en" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Nora Derbal</strong>, <em>Die Welt des Islams</em> 46 (2026) <a href="https://brill.com/view/journals/wdi/aop/article-10.1163-15700607-20262021/article-10.1163-15700607-20262021.xml" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Abraham Rubin</strong>, <em>AJS Review</em> 50, no. 1 (2026): 237–39</li>
+                        <li><strong>Lior Sternfeld</strong>, <em>Journal of Israeli History</em> (2026)</li>
+                        <li><strong>Arie Dubnov</strong>, George L. Mosse Program in History Blog (2026)</li>
+                    </ul>
+                </details>
                 <div class="pub-links">
                     <a href="https://brandeisuniversitypress.com/title/a-new-orient-from-german-scholarship-to-middle-eastern-studies-in-israel/" target="_blank" rel="noopener" class="pub-link web">Publisher Page</a>
-                    <a href="https://journals.openedition.org/rhsh/12132?lang=en" target="_blank" rel="noopener" class="pub-link web">Review (Mangold-Will)</a>
-                    <a href="https://brill.com/view/journals/wdi/aop/article-10.1163-15700607-20262021/article-10.1163-15700607-20262021.xml" target="_blank" rel="noopener" class="pub-link web">Review (Derbal)</a>
                 </div>
             </div>
         </div>
@@ -875,11 +892,18 @@
                     <span class="pub-award-tag">Honorable Mention, Am Ve’Olam Award</span>
                     <span class="pub-award-tag">Honorable Mention, Zalman Shazar Award</span>
                 </div>
-                <div class="pub-review">
-                    Reviewed by Gil Eyal for Israeli Sociology 26, no. 1 (2025): 169–171 (Hebrew); Yoav Alon for Israel 34 (2025): 207–211 (Hebrew); Hanan Harif for The New East 64 (2025): 275–78 (Hebrew); Meir Hatina for Chidushim 27, no. 2 (2025): 247–52 (Hebrew); Yonatan Mendel for Kriot Isra’eliot 10 (2026): 272–76 (Hebrew).
-                </div>
+                <details class="pub-reviews">
+                    <summary>5 reviews</summary>
+                    <ul>
+                        <li><strong>Gil Eyal</strong>, <em>Israeli Sociology</em> 26, no. 1 (2025): 169–71 (Hebrew)</li>
+                        <li><strong>Yoav Alon</strong>, <em>Israel</em> 34 (2025): 207–11 (Hebrew)</li>
+                        <li><strong>Hanan Harif</strong>, <em>The New East</em> 64 (2025): 275–78 (Hebrew)</li>
+                        <li><strong>Meir Hatina</strong>, <em>Chidushim</em> 27, no. 2 (2025): 247–52 (Hebrew)</li>
+                        <li><strong>Yonatan Mendel</strong>, <em>Kriot Isra’eliot</em> 10 (2026): 272–76 (Hebrew)</li>
+                    </ul>
+                </details>
                 <div class="pub-links">
-                    <a href="https://www.magnespress.co.il/book/A_New_Orient-8610$0" target="_blank" rel="noopener" class="pub-link web">Publisher Page</a>
+                    <a href="https://www.magnespress.co.il/book/A_New_Orient-8610" target="_blank" rel="noopener" class="pub-link web">Publisher Page</a>
                 </div>
             </div>
         </div>
