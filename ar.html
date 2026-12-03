@@ -496,7 +496,7 @@
 
         /* --- Media & Critical Reception --- */
         .reception-container {
-            margin-top: 5rem;
+            margin-top: 4.5rem;
             display: grid;
             grid-template-columns: 1.5fr 1fr;
             gap: 4rem;
@@ -524,7 +524,20 @@
             transition: transform 0.3s ease;
         }
         .media-card:hover { transform: translateX(10px); }
-        .media-icon { font-size: 1.5rem; flex-shrink: 0; color: var(--accent); }
+        .media-icon { flex-shrink: 0; color: var(--accent); line-height: 0; }
+        .media-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+        .review-quotes { margin-top: 5rem; }
+        .review-quotes h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 2rem; border-bottom: 1px solid var(--sand); padding-bottom: 10px; }
+        .quote-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 3.5rem; }
+        .review-quote { margin: 0; padding-inline-start: 1.5rem; border-inline-start: 3px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between; }
+        .review-quote blockquote { margin: 0 0 1rem; }
+        .review-quote p { font-family: 'Playfair Display', serif; font-size: 1.15rem; line-height: 1.6; color: var(--text); }
+        .review-quote figcaption { font-size: 0.85rem; color: var(--muted); }
+        .review-quote figcaption strong { color: var(--primary); }
+        .review-quote figcaption a { color: var(--accent); font-weight: 600; text-decoration: none; margin-inline-start: 6px; white-space: nowrap; }
+        .review-quote figcaption a::after { content: ' →'; }
+        .review-quote figcaption a:hover { text-decoration: underline; }
         .media-card h4 { font-size: 1rem; margin-bottom: 5px; color: var(--primary); }
         .media-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
 
@@ -666,7 +679,7 @@
 
         @media (max-width: 950px) {
             section { padding: 6rem 1.25rem; }
-            .about-grid, .book-layout, .reception-container { grid-template-columns: 1fr; gap: 4rem; }
+            .about-grid, .book-layout, .reception-container, .quote-grid { grid-template-columns: 1fr; gap: 3rem; }
             .sidebar-card { position: static; width: 100%; }
             .book-layout { padding: 4rem 2rem; }
             .book-info h2, .content-body h2, .pub-header h2 { font-size: 2.6rem; }
@@ -738,6 +751,9 @@
         .review-list li a { color: var(--accent); font-weight: 600; text-decoration: none; margin-inline-start: 4px; }
         .review-list li a::after { content: ' ↗'; }
         .review-list li a:hover { text-decoration: underline; }
+        .all-reviews { margin-top: 2.5rem; }
+        .all-reviews summary { cursor: pointer; font-weight: 600; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+        .all-reviews summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
         .pubs-short { max-width: 760px; }
         .pubs-short h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--primary); margin-bottom: 1.5rem; }
         .pubs-short > p { font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; }
@@ -851,9 +867,28 @@
         </div>
     </div>
 
-    <div class="reception-container">
-        <div class="media-links">
-            <h3>مراجعات</h3>
+    <div class="review-quotes">
+        <h3>من المراجعات</h3>
+        <div class="quote-grid">
+                <figure class="review-quote" lang="en" dir="ltr">
+                    <blockquote><p>“Levy’s most arresting contribution is his documentation of how early and how thoroughly the boundary between pure scholarship and state service was blurred.”</p></blockquote>
+                    <figcaption><strong>Lior Sternfeld</strong>, <em>Journal of Israeli History</em> <a href="https://doi.org/10.1080/13531042.2026.2719298" target="_blank" rel="noopener" lang="ar">قراءة</a></figcaption>
+                </figure>
+                <figure class="review-quote" lang="en" dir="ltr">
+                    <blockquote><p>“One of the book’s most important contributions is to challenge the notion that Israeli Middle Eastern studies can be neatly categorized either as a continuation of European Orientalism or as a product of local political imperatives. Levy demonstrates that it was both—and neither.”</p></blockquote>
+                    <figcaption><strong>Arie M. Dubnov</strong>, <em>George L. Mosse Program in History</em> <a href="https://mosseprogram.wisc.edu/2026/06/19/dubnov/" target="_blank" rel="noopener" lang="ar">قراءة</a></figcaption>
+                </figure>
+                <figure class="review-quote" lang="en" dir="ltr">
+                    <blockquote><p>“A study well worth reading… calmly and quietly dispels long-held images.”</p></blockquote>
+                    <figcaption><strong>Sabine Mangold-Will</strong>, <em>Revue d’histoire des sciences humaines</em> <a href="https://journals.openedition.org/rhsh/12132?lang=en" target="_blank" rel="noopener" lang="ar">قراءة</a></figcaption>
+                </figure>
+                <figure class="review-quote" lang="en" dir="ltr">
+                    <blockquote><p>“Levy’s book resonates with our contemporary moment as an informed inquiry into the charged relationship between science and politics.”</p></blockquote>
+                    <figcaption><strong>Abraham Rubin</strong>, <em>AJS Review</em> <a href="https://doi.org/10.2979/ajs.00018" target="_blank" rel="noopener" lang="ar">قراءة</a></figcaption>
+                </figure>
+        </div>
+        <details class="all-reviews">
+            <summary>جميع المراجعات (6)</summary>
             <ul class="review-list" lang="en" dir="ltr">
                         <li><strong>Sabine Mangold-Will</strong>, <em>Revue d’histoire des sciences humaines</em> 47 (2026): 241–44 <a href="https://journals.openedition.org/rhsh/12132?lang=en" target="_blank" rel="noopener" lang="ar">قراءة</a></li>
                         <li><strong>Nora Derbal</strong>, <em>Die Welt des Islams</em> 46 (2026) <a href="https://brill.com/view/journals/wdi/aop/article-10.1163-15700607-20262021/article-10.1163-15700607-20262021.xml" target="_blank" rel="noopener" lang="ar">قراءة</a></li>
@@ -862,6 +897,26 @@
                         <li><strong>Arie Dubnov</strong>, George L. Mosse Program in History Blog (2026) <a href="https://mosseprogram.wisc.edu/2026/06/19/dubnov/" target="_blank" rel="noopener" lang="ar">قراءة</a></li>
                         <li><strong>Menachem Klein</strong>, <em>Studies in Contemporary Jewry</em> XXXV (2026): 375–76 <a href="https://doi.org/10.1093/oso/9780197855621.003.0035" target="_blank" rel="noopener" lang="ar">قراءة</a></li>
                     </ul>
+        </details>
+    </div>
+
+    <div class="reception-container">
+        <div class="media-links">
+            <h3>حوارات ولقاءات</h3>
+            <a href="https://tlv1.fm/the-tel-aviv-review/2025/05/26/how-do-you-say-orientalism-in-hebrew/" target="_blank" rel="noopener" class="media-card">
+                <span class="media-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v4M8.5 21.5h7"/></svg></span>
+                <div>
+                    <h4><span lang="en" dir="ltr">The Tel Aviv Review (TLV1)</span></h4>
+                    <p>مقابلة بعنوان «<span lang="en" dir="ltr">How do you say Orientalism in Hebrew?</span>» حول الجذور الفكرية لدراسات الشرق الأوسط في إسرائيل (بالإنجليزية).</p>
+                </div>
+            </a>
+            <a href="https://cdnapisec.kaltura.com/html5/html5lib/v2.101/mwEmbedFrame.php/p/4297403/uiconf_id/48867372/entry_id/1_o4xit5c4?wid=_4297403&amp;iframeembed=true&amp;playerId=kaltura_player&amp;entry_id=1_o4xit5c4" target="_blank" rel="noopener" class="media-card">
+                <span class="media-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="13.5" height="13" rx="2"/><path d="M16 10.2l5.5-3.2v10l-5.5-3.2"/></svg></span>
+                <div>
+                    <h4>حوار مع أرييه دوبنوف</h4>
+                    <p>ضمن سلسلة حوارات المؤلفين في معهد تاوبر: عن انتقال المعرفة والإرث اليهودي الألماني (بالإنجليزية).</p>
+                </div>
+            </a>
         </div>
 
         <div class="praise">

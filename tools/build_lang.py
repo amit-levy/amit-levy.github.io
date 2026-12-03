@@ -50,6 +50,11 @@ T = {
     reviews='Rezensionen',
     read='Lesen',
     praise='Stimmen zum Buch',
+    from_reviews='Aus den Rezensionen',
+    all_reviews='Alle Rezensionen',
+    media='Medien &amp; Gespräche',
+    media_cards=[('The Tel Aviv Review (TLV1)', '„How do you say Orientalism in Hebrew?“ – ein Interview über die intellektuellen Wurzeln der israelischen Nahoststudien (Englisch).'),
+                 ('Gespräch mit Arie Dubnov', 'Tauber Institute Author Conversations: über die Wanderung von Wissen und das deutsch-jüdische Erbe (Englisch).')],
     pubs='Publikationen',
     pubs_text='Meine vollständige Publikationsliste – Bücher, Aufsätze, Buchkapitel und Rezensionen auf Englisch, Hebräisch und Deutsch – finden Sie auf der englischen Seite.',
     pubs_extra=('Auf Deutsch', [
@@ -86,6 +91,11 @@ T = {
     reviews='مراجعات',
     read='قراءة',
     praise='آراء في الكتاب',
+    from_reviews='من المراجعات',
+    all_reviews='جميع المراجعات',
+    media='حوارات ولقاءات',
+    media_cards=[('<span lang="en" dir="ltr">The Tel Aviv Review (TLV1)</span>', 'مقابلة بعنوان «<span lang="en" dir="ltr">How do you say Orientalism in Hebrew?</span>» حول الجذور الفكرية لدراسات الشرق الأوسط في إسرائيل (بالإنجليزية).'),
+                 ('حوار مع أرييه دوبنوف', 'ضمن سلسلة حوارات المؤلفين في معهد تاوبر: عن انتقال المعرفة والإرث اليهودي الألماني (بالإنجليزية).')],
     pubs='المنشورات',
     pubs_text='تجدون القائمة الكاملة لمنشوراتي — الكتب والمقالات وفصول الكتب والمراجعات، بالإنجليزية والعبرية والألمانية — في الصفحة الإنجليزية.',
     pubs_extra=None,
@@ -121,6 +131,9 @@ COMMON_CSS = '''
         .review-list li a { color: var(--accent); font-weight: 600; text-decoration: none; margin-inline-start: 4px; }
         .review-list li a::after { content: ' ↗'; }
         .review-list li a:hover { text-decoration: underline; }
+        .all-reviews { margin-top: 2.5rem; }
+        .all-reviews summary { cursor: pointer; font-weight: 600; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+        .all-reviews summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
         .pubs-short { max-width: 760px; }
         .pubs-short h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--primary); margin-bottom: 1.5rem; }
         .pubs-short > p { font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; }
@@ -174,12 +187,21 @@ def build(code):
     s = rx(s, r'<p class="book-desc">.*?</p>', f'<p class="book-desc">{t["book_desc"]}</p>')
     s = one(s, 'class="btn-gold">Order from Brandeis UP</a>', f'class="btn-gold">{t["order"]}</a>')
     s = one(s, 'alt="Cover of A New Orient: From German Scholarship to Middle Eastern Studies in Israel"', f'alt="{t["cover_alt"]}"')
-    # reception: media cards -> review list; praise quotes kept in English
+    # reception: review excerpts stay in English (with the full list below them),
+    # media cards and headings translated, praise quotes kept in English
+    s = one(s, '<h3>From the Reviews</h3>', f'<h3>{t["from_reviews"]}</h3>')
+    s = s.replace('rel="noopener">Read</a></figcaption>', f'rel="noopener" lang="{code}">{t["read"]}</a></figcaption>')
+    s = s.replace('<figure class="review-quote">', '<figure class="review-quote" lang="en" dir="ltr">' if code == 'ar' else '<figure class="review-quote" lang="en">')
     ul = REVIEWS_UL.replace('<ul>', '<ul class="review-list" lang="en" dir="ltr">', 1)
     ul = ul.replace('rel="noopener">Read</a>', f'rel="noopener" lang="{code}">{t["read"]}</a>')
-    s = rx(s, r'<div class="media-links">.*?(?=\n        <div class="praise">)',
-           f'<div class="media-links">\n            <h3>{t["reviews"]}</h3>\n            {ul}\n        </div>\n')
-    s = one(s, '<h3>Critical Praise</h3>', f'<h3>{t["praise"]}</h3>')
+    s = one(s, '        </div>\n    </div>\n\n    <div class="reception-container">',
+            f'        </div>\n        <details class="all-reviews">\n            <summary>{t["all_reviews"]} (6)</summary>\n            {ul}\n        </details>\n    </div>\n\n    <div class="reception-container">')
+    s = one(s, '<h3>Media &amp; Conversations</h3>', f'<h3>{t["media"]}</h3>')
+    for (en_h, en_p), (h, p) in zip([('The Tel Aviv Review (TLV1)', r'"How do you say Orientalism in Hebrew\?".*?</p>'),
+                                     ('Conversation with Arie Dubnov', r'Tauber Institute Author Conversations:.*?</p>')], t['media_cards']):
+        s = one(s, f'<h4>{en_h}</h4>', f'<h4>{h}</h4>')
+        s = rx(s, en_p, p + '</p>')
+    s = one(s, '<h3>Praise</h3>', f'<h3>{t["praise"]}</h3>')
     if code == 'ar':
         s = s.replace('<blockquote class="blurb">', '<blockquote class="blurb" lang="en" dir="ltr">')
     # publications: short section
