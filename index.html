@@ -6,24 +6,29 @@
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
     <!-- Standard SEO -->
-    <title>Dr. Amit Levy | Cultural & Intellectual Historian</title>
+    <title>Dr. Amit Levy | Historian of Knowledge and Migration</title>
     <meta name="description" content="Dr. Amit Levy is an Assistant Professor (Senior Lecturer) at the Department of Middle Eastern and African History, Tel Aviv University, specializing in the history of knowledge, migration, and Middle Eastern Studies.">
     <meta name="keywords" content="Amit Levy, History of Knowledge, Middle Eastern Studies, A New Orient, Tel Aviv University, Orientalism, Historian">
     <link rel="canonical" href="https://amitlevy.me/">
+    <link rel="alternate" hreflang="en" href="https://amitlevy.me/">
+    <link rel="alternate" hreflang="he" href="https://amitlevy.me/he.html">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%230f172a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23b45309' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E">
 
     <!-- Social Media Metadata (Open Graph / WhatsApp / Facebook) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://amitlevy.me/">
-    <meta property="og:title" content="Dr. Amit Levy | Cultural & Intellectual Historian">
+    <meta property="og:title" content="Dr. Amit Levy | Historian of Knowledge and Migration">
     <meta property="og:description" content="Assistant Professor at Tel Aviv University. Author of 'A New Orient'.">
-    <meta property="og:image" content="https://amitlevy.me/DSC_1864.jpg">
+    <meta property="og:image" content="https://amitlevy.me/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portrait of Dr. Amit Levy">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Dr. Amit Levy | Cultural & Intellectual Historian">
+    <meta name="twitter:title" content="Dr. Amit Levy | Historian of Knowledge and Migration">
     <meta name="twitter:description" content="Assistant Professor at Tel Aviv University. Author of 'A New Orient'.">
-    <meta name="twitter:image" content="https://amitlevy.me/DSC_1864.jpg">
+    <meta name="twitter:image" content="https://amitlevy.me/og-image.jpg">
 
     <!-- Structured data (helps search engines show a profile and book card) -->
     <script type="application/ld+json">
@@ -41,7 +46,7 @@
             },
             "email": "mailto:amitlevy5@tauex.tau.ac.il",
             "url": "https://amitlevy.me/",
-            "image": "https://amitlevy.me/DSC_1864.jpg",
+            "image": "https://amitlevy.me/portrait.jpg",
             "knowsAbout": ["History of Knowledge", "Middle Eastern History", "Imperial History", "Modern European History", "Jewish Studies", "Israel Studies", "Orientalism"],
             "sameAs": [
                 "https://orcid.org/0000-0002-2286-8228",
@@ -164,6 +169,8 @@
             padding: 5px 0;
         }
 
+        nav a.lang-link { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+
         nav a::after {
             content: '';
             position: absolute;
@@ -203,7 +210,7 @@
             color: var(--primary);
             transform: translateY(40px);
             opacity: 0;
-            animation: slideUpFade 1.2s forwards 0.2s;
+            animation: slideUpFade 0.7s forwards 0.05s;
         }
 
         .hero p {
@@ -215,7 +222,7 @@
             margin-bottom: 2rem;
             transform: translateY(40px);
             opacity: 0;
-            animation: slideUpFade 1.2s forwards 0.5s;
+            animation: slideUpFade 0.7s forwards 0.2s;
         }
 
         .scroll-indicator {
@@ -237,8 +244,8 @@
         /* Fade-in only when JavaScript is running, so content is never stuck hidden */
         .js .reveal {
             opacity: 0;
-            transform: translateY(60px);
-            transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .js .reveal.visible {
@@ -649,6 +656,8 @@
 
         @media (max-width: 600px) {
             .content-body p { text-align: left; font-size: 1.1rem; }
+            .nav-container { gap: 12px; overflow-x: auto; scrollbar-width: none; justify-content: safe center; padding: 0 8px; }
+            nav a { white-space: nowrap; font-size: 0.68rem; }
             .hero p { letter-spacing: 3px; font-size: 0.95rem; }
             .book-layout { padding: 3rem 1.5rem; }
             .footer-email { font-size: 1.3rem; }
@@ -680,6 +689,7 @@
         <a href="#about">About</a>
         <a href="#book-section">A New Orient</a>
         <a href="#publications">Publications</a>
+        <a href="he.html" lang="he" hreflang="he" class="lang-link">עברית</a>
     </div>
 </nav>
 
@@ -697,7 +707,7 @@
     <div class="about-grid">
         <aside class="sidebar-card">
             <div class="profile-wrapper">
-                <img src="DSC_1864.jpg" alt="Portrait of Dr. Amit Levy" class="profile-img">
+                <img src="portrait.jpg" alt="Portrait of Dr. Amit Levy" class="profile-img" width="1000" height="667" decoding="async">
             </div>
             <h3 class="sidebar-heading">Research Specialization</h3>
             <div class="interests-tag-cloud">
@@ -747,7 +757,7 @@
 
         <div class="book-visual">
             <div class="book-cover-frame">
-                <img src="book-cover.png" alt="Cover of A New Orient: From German Scholarship to Middle Eastern Studies in Israel" loading="lazy" decoding="async">
+                <img src="book-cover.jpg" width="600" height="900" alt="Cover of A New Orient: From German Scholarship to Middle Eastern Studies in Israel" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -803,7 +813,7 @@
     </div>
 </section>
 
-<section id="publications" class="reveal">
+<section id="publications">
     <div class="pub-header">
         <h2>Publications</h2>
         <div class="search-container">
