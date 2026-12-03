@@ -174,9 +174,20 @@
         }
 
         .nav-container { align-items: baseline; }
-        /* Language links: grouped after a divider; their own row on phones */
-        .lang-group { display: flex; align-items: baseline; gap: 22px; padding-inline-start: 26px; border-inline-start: 1px solid rgba(15, 23, 42, 0.18); }
-        nav a.lang-link { text-transform: none; letter-spacing: 0; font-size: 0.85rem; line-height: 1; }
+        /* Globe language menu */
+        .lang-menu { position: relative; align-self: center; margin-inline-start: 6px; }
+        .lang-toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid rgba(15, 23, 42, 0.2); border-radius: 999px; padding: 5px 11px 5px 9px; color: var(--primary); font: 600 0.72rem/1 'Inter', sans-serif; letter-spacing: 1px; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+        .lang-toggle:hover, .lang-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+        .lang-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .lang-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; display: block; }
+        .lang-list { position: absolute; top: calc(100% + 10px); inset-inline-end: 0; min-width: 160px; list-style: none; margin: 0; padding: 6px; background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 6px; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14); z-index: 1100; }
+        .lang-list[hidden] { display: none; }
+        nav .lang-list a { display: flex; align-items: center; padding: 9px 12px; border-radius: 4px; text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 500; color: var(--primary); white-space: nowrap; text-decoration: none; }
+        nav .lang-list a::after { display: none; }
+        nav .lang-list a:hover, nav .lang-list a:focus-visible { background: var(--sand); outline: none; }
+        nav .lang-list a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+        nav .lang-list a[aria-current="page"]::before { content: '✓'; font-size: 0.8rem; margin-inline-end: 8px; }
+        nav .lang-list a:not([aria-current])::before { content: ''; width: 0.8rem; margin-inline-end: 8px; }
 
         nav a::after {
             content: '';
@@ -669,8 +680,9 @@
         @media (max-width: 600px) {
             .content-body p { text-align: left; font-size: 1.1rem; }
             .nav-container { gap: 14px; row-gap: 10px; flex-wrap: wrap; justify-content: center; padding: 0 8px; }
-            .lang-group { flex-basis: 100%; justify-content: center; gap: 18px; padding-inline-start: 0; border-inline-start: 0; }
-            nav a.lang-link { font-size: 0.75rem; }
+            .lang-toggle .lang-code { display: none; }
+            .lang-toggle { padding: 6px; }
+            .nav-home { display: none; }
             nav a { white-space: nowrap; font-size: 0.68rem; }
             .hero p { letter-spacing: 3px; font-size: 0.95rem; }
             .book-layout { padding: 3rem 1.5rem; }
@@ -751,15 +763,19 @@
 
 <nav id="nav" aria-label="القائمة الرئيسية">
     <div class="nav-container">
-        <a href="#hero" class="active">الرئيسية</a>
+        <a href="#hero" class="active nav-home">الرئيسية</a>
         <a href="#about">نبذة</a>
         <a href="#book-section">الكتاب</a>
         <a href="#publications">المنشورات</a>
-        <span class="lang-group">
-            <a href="index.html" lang="en" hreflang="en" class="lang-link">English</a>
-            <a href="he.html" lang="he" hreflang="he" class="lang-link">עברית</a>
-            <a href="de.html" lang="de" hreflang="de" class="lang-link">Deutsch</a>
-        </span>
+        <div class="lang-menu">
+            <button type="button" class="lang-toggle" aria-expanded="false" aria-controls="lang-list" aria-label="اللغة: العربية"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg><span class="lang-code">AR</span></button>
+            <ul class="lang-list" id="lang-list" hidden>
+                <li><a href="index.html" lang="en" hreflang="en">English</a></li>
+                <li><a href="he.html" lang="he" hreflang="he">עברית</a></li>
+                <li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+                <li><a href="ar.html" lang="ar" hreflang="ar" aria-current="page">العربية</a></li>
+            </ul>
+        </div>
     </div>
 </nav>
 
@@ -901,6 +917,16 @@
         });
     }, { threshold: 0.05, rootMargin: "0px 0px -50px 0px" });
     document.querySelectorAll('.reveal').forEach(section => revealObserver.observe(section));
+
+    // Globe language menu: open/close, close on outside click or Escape
+    document.querySelectorAll('.lang-menu').forEach(menu => {
+        const button = menu.querySelector('.lang-toggle');
+        const list = menu.querySelector('.lang-list');
+        const setOpen = open => { button.setAttribute('aria-expanded', open); list.hidden = !open; };
+        button.addEventListener('click', e => { e.stopPropagation(); setOpen(list.hidden); if (!list.hidden) list.querySelector('a').focus(); });
+        document.addEventListener('click', e => { if (!menu.contains(e.target)) setOpen(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { setOpen(false); button.focus(); } });
+    });
 
     // Nav background, progress bar and active link
     const nav = document.getElementById('nav');

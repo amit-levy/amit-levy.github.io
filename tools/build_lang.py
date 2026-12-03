@@ -2,6 +2,8 @@
 Build de.html and ar.html from index.html: same design, translated text,
 a short publications section that points to the full English list."""
 import re, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lang_menu as LM
 
 SITE = sys.argv[1]
 src = open(os.path.join(SITE, 'index.html'), encoding='utf-8').read()
@@ -20,11 +22,6 @@ REVIEWS_UL = re.search(r'<summary>6 reviews</summary>\s*(<ul>.*?</ul>)', src, re
 
 ORDER = [('en', 'index.html', 'English'), ('he', 'he.html', 'עברית'),
          ('de', 'de.html', 'Deutsch'), ('ar', 'ar.html', 'العربية')]
-
-def lang_links(current):
-    return '\n'.join(
-        f'            <a href="{f}" lang="{c}" hreflang="{c}" class="lang-link">{n}</a>'
-        for c, f, n in ORDER if c != current)
 
 ALTERNATES = '\n'.join(
     f'    <link rel="alternate" hreflang="{c}" href="https://amitlevy.me/{"" if f == "index.html" else f}">'
@@ -154,8 +151,9 @@ def build(code):
     # menu
     s = one(s, '<nav id="nav" aria-label="Main">', f'<nav id="nav" aria-label="{t["nav_label"]}">')
     for en, tr in zip(['Home', 'About', 'A New Orient', 'Publications'], t['nav']):
-        s = re.sub(r'(<a href="#[a-z-]+"(?: class="active")?>)' + re.escape(en) + '</a>', lambda m: m.group(1) + tr + '</a>', s, count=1)
-    s = rx(s, r'(            <a href="[a-z]+\.html" lang="[a-z]+" hreflang="[a-z]+" class="lang-link">[^\n]*</a>\n)+', lang_links(code) + '\n')
+        s, n = re.subn(r'(<a href="#[a-z-]+"(?: class="[^"]*")?>)' + re.escape(en) + '</a>', lambda m: m.group(1) + tr + '</a>', s, count=1)
+        assert n == 1, ('menu item', en)
+    s = rx(s, r'        <div class="lang-menu">\n.*?        </div>\n', LM.menu_html(code))
     # opening screen and about
     s = one(s, '<p>Historian of Knowledge and Migration</p>', f'<p>{t["hero_sub"]}</p>')
     if code == 'ar':
