@@ -12,6 +12,8 @@
     <link rel="canonical" href="https://amitlevy.me/">
     <link rel="alternate" hreflang="en" href="https://amitlevy.me/">
     <link rel="alternate" hreflang="he" href="https://amitlevy.me/he.html">
+    <link rel="alternate" hreflang="de" href="https://amitlevy.me/de.html">
+    <link rel="alternate" hreflang="ar" href="https://amitlevy.me/ar.html">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%230f172a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23b45309' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E">
 
     <!-- Social Media Metadata (Open Graph / WhatsApp / Facebook) -->
@@ -172,6 +174,8 @@
         }
 
         .nav-container { align-items: baseline; }
+        /* Language links: grouped after a divider; their own row on phones */
+        .lang-group { display: flex; align-items: baseline; gap: 22px; padding-inline-start: 26px; border-inline-start: 1px solid rgba(15, 23, 42, 0.18); }
         nav a.lang-link { text-transform: none; letter-spacing: 0; font-size: 0.85rem; line-height: 1; }
 
         nav a::after {
@@ -664,7 +668,9 @@
 
         @media (max-width: 600px) {
             .content-body p { text-align: left; font-size: 1.1rem; }
-            .nav-container { gap: 12px; overflow-x: auto; scrollbar-width: none; justify-content: safe center; padding: 0 8px; }
+            .nav-container { gap: 14px; row-gap: 10px; flex-wrap: wrap; justify-content: center; padding: 0 8px; }
+            .lang-group { flex-basis: 100%; justify-content: center; gap: 18px; padding-inline-start: 0; border-inline-start: 0; }
+            nav a.lang-link { font-size: 0.75rem; }
             nav a { white-space: nowrap; font-size: 0.68rem; }
             .hero p { letter-spacing: 3px; font-size: 0.95rem; }
             .book-layout { padding: 3rem 1.5rem; }
@@ -721,7 +727,11 @@
         <a href="#about">About</a>
         <a href="#book-section">A New Orient</a>
         <a href="#publications">Publications</a>
-        <a href="he.html" lang="he" hreflang="he" class="lang-link">עברית</a>
+        <span class="lang-group">
+            <a href="he.html" lang="he" hreflang="he" class="lang-link">עברית</a>
+            <a href="de.html" lang="de" hreflang="de" class="lang-link">Deutsch</a>
+            <a href="ar.html" lang="ar" hreflang="ar" class="lang-link">العربية</a>
+        </span>
     </div>
 </nav>
 

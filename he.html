@@ -10,6 +10,8 @@
     <link rel="canonical" href="https://amitlevy.me/he.html">
     <link rel="alternate" hreflang="en" href="https://amitlevy.me/">
     <link rel="alternate" hreflang="he" href="https://amitlevy.me/he.html">
+    <link rel="alternate" hreflang="de" href="https://amitlevy.me/de.html">
+    <link rel="alternate" hreflang="ar" href="https://amitlevy.me/ar.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://amitlevy.me/he.html">
     <meta property="og:title" content="ד״ר עמית לוי | היסטוריה של ידע והגירה">
@@ -104,11 +106,17 @@
         nav a.active { color: var(--accent); }
 
         /* Language Switch - Fixed to Top Left */
+        /* Language links: grouped after a divider; their own row on phones */
+        .lang-group { display: flex; align-items: baseline; gap: 22px; padding-inline-start: 26px; border-inline-start: 1px solid rgba(27, 58, 75, 0.2); }
+        nav a.lang-link { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+        .nav-container { align-items: baseline; }
+
         .lang-switch { 
             position: fixed; 
             top: 1.5rem; 
             left: 2rem; 
             z-index: 1100; 
+            display: flex; gap: 6px;
         }
         .lang-switch a {
             text-decoration: none; color: var(--primary);
@@ -227,7 +235,11 @@
 
         /* Mobile Fixes */
         @media (max-width: 950px) {
-            .nav-container { gap: 20px; overflow-x: auto; padding: 0 10px; justify-content: flex-start; scrollbar-width: none; width: 100%; }
+            .nav-container { gap: 20px; row-gap: 10px; flex-wrap: wrap; padding: 0 10px; justify-content: center; width: 100%; }
+            .lang-group { flex-basis: 100%; justify-content: center; gap: 18px; padding-inline-start: 0; border-inline-start: 0; }
+            nav a.lang-link { font-size: 0.8rem; }
+            .footer-email { font-size: 1.4rem; overflow-wrap: anywhere; }
+            footer h2 { font-size: 2.6rem; }
             .nav-container::-webkit-scrollbar { display: none; }
             .lang-switch { top: 1.2rem; left: 1rem; }
             .about-grid, .book-layout, .reception-container, .pub-item { grid-template-columns: 1fr; }
@@ -268,9 +280,6 @@
 
 <div id="progress-bar"></div>
 
-<div class="lang-switch">
-    <a href="index.html">English</a>
-</div>
 
 <nav id="nav">
     <div class="nav-container">
@@ -278,6 +287,11 @@
         <a data-target="about">אודות</a>
         <a data-target="book-section">מזרח חדש</a>
         <a data-target="publications">פרסומים</a>
+        <span class="lang-group">
+            <a href="index.html" lang="en" hreflang="en" class="lang-link">English</a>
+            <a href="de.html" lang="de" hreflang="de" class="lang-link">Deutsch</a>
+            <a href="ar.html" lang="ar" hreflang="ar" class="lang-link">العربية</a>
+        </span>
     </div>
 </nav>
 
