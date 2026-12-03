@@ -238,6 +238,21 @@
             .hero p { font-size: 1.5rem; }
         }
 
+
+        /* Book reviews: a compact, expandable list (works in both directions) */
+        .pub-reviews { margin-top: 14px; font-size: 0.95rem; color: var(--muted); }
+        .pub-reviews summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 800; color: var(--accent); }
+        .ltr-content .pub-reviews summary { text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.75rem; }
+        .pub-reviews summary::-webkit-details-marker { display: none; }
+        .pub-reviews summary::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s; }
+        .pub-reviews[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+        .pub-reviews ul { list-style: none; margin: 10px 0 0; padding-inline-start: 18px; border-inline-start: 3px solid var(--sand); }
+        .pub-reviews li { margin: 5px 0; line-height: 1.5; }
+        .pub-reviews li strong { color: var(--primary); font-weight: 700; }
+        .pub-reviews li a { color: var(--accent); font-weight: 800; text-decoration: none; margin-inline-start: 4px; }
+        .pub-reviews li a::after { content: ' ↗'; }
+        .pub-reviews li a:hover { opacity: 0.7; }
+
         /* Profile links shown as small logos */
         .social-icons { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; }
         .social-icons a { display: inline-flex; color: var(--muted); transition: color 0.3s, transform 0.3s; }
@@ -408,9 +423,16 @@
                     <span class="pub-award-tag">ציון לשבח, פרס עם ועולם</span>
                     <span class="pub-award-tag">ציון לשבח, פרס זלמן שזר</span>
                 </div>
-                <div class="pub-review-box">
-                    <strong>ביקורות:</strong> גיל אייל עבור סוציולוגיה ישראלית 26, 1 (2025), עמ׳ 169–171; יואב אלון עבור ישראל 34 (2025), עמ׳ 207–211; חנן חריף עבור המזרח החדש 64 (2025), עמ׳ 275–278; מאיר חטינה עבור חידושים 27, 2 (2025), עמ׳ 247–252; יונתן מנדל עבור קריאות ישראליות 10 (2026), עמ׳ 272–276.
-                </div>
+                <details class="pub-reviews">
+                    <summary>5 ביקורות</summary>
+                    <ul>
+                        <li><strong>גיל אייל</strong>, סוציולוגיה ישראלית 26, 1 (2025), עמ׳ 169–171</li>
+                        <li><strong>יואב אלון</strong>, ישראל 34 (2025), עמ׳ 207–211</li>
+                        <li><strong>חנן חריף</strong>, המזרח החדש 64 (2025), עמ׳ 275–278</li>
+                        <li><strong>מאיר חטינה</strong>, חידושים 27, 2 (2025), עמ׳ 247–252</li>
+                        <li><strong>יונתן מנדל</strong>, קריאות ישראליות 10 (2026), עמ׳ 272–276</li>
+                    </ul>
+                </details>
                 <div class="pub-links">
                     <a href="https://www.magnespress.co.il/book/A_New_Orient-8610" target="_blank" class="pub-link">↗ עמוד הספר במאגנס</a>
                 </div>
@@ -422,6 +444,17 @@
                 <h4>A New Orient: From German Scholarship to Middle Eastern Studies in Israel</h4>
                 <p>Waltham, MA: Brandeis University Press. (Revised and updated English edition).</p>
                 <span class="pub-award-tag">Jordan Schnitzer First Book Publication Award (AJS)</span>
+                <details class="pub-reviews">
+                    <summary>6 reviews</summary>
+                    <ul>
+                        <li><strong>Sabine Mangold-Will</strong>, <em>Revue d’histoire des sciences humaines</em> 47 (2026): 241–44 <a href="https://journals.openedition.org/rhsh/12132?lang=en" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Nora Derbal</strong>, <em>Die Welt des Islams</em> 46 (2026) <a href="https://brill.com/view/journals/wdi/aop/article-10.1163-15700607-20262021/article-10.1163-15700607-20262021.xml" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Abraham Rubin</strong>, <em>AJS Review</em> 50, no. 1 (2026): 237–39 <a href="https://muse.jhu.edu/issue/56876" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Lior Sternfeld</strong>, <em>Journal of Israeli History</em> (2026) <a href="https://doi.org/10.1080/13531042.2026.2719298" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Arie Dubnov</strong>, George L. Mosse Program in History Blog (2026) <a href="https://mosseprogram.wisc.edu/2026/06/19/dubnov/" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Menachem Klein</strong>, <em>Studies in Contemporary Jewry</em> XXXV (2026): 375–76 <a href="https://doi.org/10.1093/oso/9780197855621.003.0035" target="_blank" rel="noopener">Read</a></li>
+                    </ul>
+                </details>
                 <div class="pub-links">
                     <a href="https://brandeisuniversitypress.com/title/a-new-orient-from-german-scholarship-to-middle-eastern-studies-in-israel/" target="_blank" class="pub-link">↗ Publisher Page</a>
                 </div>
