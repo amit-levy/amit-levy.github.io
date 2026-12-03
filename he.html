@@ -237,6 +237,16 @@
             .hero h1 { font-size: 3.5rem; }
             .hero p { font-size: 1.5rem; }
         }
+
+        /* Profile links shown as small logos */
+        .social-icons { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; }
+        .social-icons a { display: inline-flex; color: var(--muted); transition: color 0.3s, transform 0.3s; }
+        .social-icons a:hover, .social-icons a:focus-visible { color: var(--accent); transform: translateY(-2px); }
+        .social-icons svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+        footer .social-icons { justify-content: center; gap: 24px; }
+        footer .social-icons a { color: rgba(255,255,255,0.7); }
+        footer .social-icons a:hover, footer .social-icons a:focus-visible { color: var(--accent); }
+        footer .social-icons svg { width: 22px; height: 22px; }
     </style>
 </head>
 <body>
@@ -283,18 +293,12 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     amitlevy5@tauex.tau.ac.il
                 </a>
-                <a href="https://huji.academia.edu/AmitLevy" target="_blank">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 12h3v9h6v-6h4v6h6v-9h3L12 2z"/></svg>
-                    Academia.edu
-                </a>
-                <a href="https://x.com/_amitlevy" target="_blank">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    Twitter / X
-                </a>
-                <a href="https://www.facebook.com/amit.levy2" target="_blank">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                    Facebook
-                </a>
+            </div>
+            <div class="social-icons" style="margin-top: 1.25rem;">
+                <a href="https://orcid.org/0000-0002-2286-8228" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a>
+                <a href="https://huji.academia.edu/AmitLevy" target="_blank" rel="noopener" aria-label="Academia.edu" title="Academia.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.033 21.18L13.77.459H7.869l1.049 2.623L1.836 21.18C1.574 22.098.787 22.23 0 22.361v1.18h6.82v-1.18C4.984 22.23 3.934 21.967 4.721 20c.131-.131.656-1.574 1.311-3.41h8.393l1.18 3.016c.131.525.262.918.262 1.311 0 1.049-.918 1.443-2.623 1.443v1.18H24v-1.18c-.918-.13-1.705-.393-1.967-1.18zM6.82 14.361a363.303 363.303 0 0 0 3.279-8.525l3.41 8.525H6.82z"/></svg></a>
+                <a href="https://x.com/_amitlevy" target="_blank" rel="noopener" aria-label="X (@_amitlevy)" title="X (@_amitlevy)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+                <a href="https://www.facebook.com/amit.levy2" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
             </div>
         </aside>
         
@@ -303,8 +307,6 @@
             <p>אני היסטוריון של ידע ותרבות המתמחה בהיסטוריה של אירופה המודרנית, המזרח התיכון והעם היהודי, היסטוריה אימפריאלית והיסטוריה גלובלית של ידע. מחקרי בוחן כיצד רעיונות, פרקטיקות מחקריות ומוסדות נודדים מעבר לגבולות ומתעצבים בהקשרים אימפריאליים וקולוניאליים, תוך גישור בין ההיסטוריה של מרכז אירופה ובריטניה לבין פרספקטיבות גלובליות וטרנס-לאומיות. כיום אני מרצה בכיר בחוג להיסטוריה של המזרח התיכון ואפריקה באוניברסיטת תל אביב.</p>
 
             <p>ספרי <strong>מזרח חדש: מאוריינטליזם גרמני למזרחנות ישראלית</strong> (הוצאת מאגנס, 2024), עוקב אחר הגירת המסורות האקדמיות הגרמניות לירושלים וכינונם של לימודי האסלאם, הערבית והמזרח התיכון בישראל. הספר זכה בפרס איש-שלום מטעם יד יצחק בן-צבי ומהדורתו האנגלית זכתה בפרס ג׳ורדן שניצר לספרי ביכורים מטעם ה-AJS.</p>
-
-            <p>פרויקט המחקר הנוכחי שלי עוסק במפגשים קולוניאליים של ידע בירושלים המנדטורית, תוך ניתוח מרחבי החליפין בין מלומדים מהגרים (יהודים ונוצרים) מאירופה, פקידי ממשל בריטים ואינטלקטואלים ערבים מקומיים. המחקר ישמש בסיס לספרי השני, שיחבר בין ירושלים להקשרים אימפריאליים רחבים יותר, תוך הישענות על מקורות בעברית, אנגלית, ערבית וגרמנית.</p>
         </main>
     </div>
 </section>
@@ -430,7 +432,7 @@
         <div class="pub-item">
             <div class="pub-year">2026</div>
             <div class="pub-content">
-                <h4>׳להכיר את המלומד הערבי׳: סטודנטים מהר הצופים באוניברסיטה האמריקאית בביירות, 1934–1940</h4>
+                <h4>׳המשכיל הערבי כמו שהוא׳: סטודנטים מהר הצופים באוניברסיטה האמריקנית בביירות</h4>
                 <p>ציון צב, עמ׳ 67–89.</p>
             </div>
         </div>
@@ -583,10 +585,11 @@
 <footer>
     <h2>נהיה בקשר?</h2>
     <a href="mailto:amitlevy5@tauex.tau.ac.il" class="footer-email">amitlevy5@tauex.tau.ac.il</a>
-    <div class="footer-socials">
-        <a href="https://huji.academia.edu/AmitLevy" target="_blank">Academia.edu</a>
-        <a href="https://x.com/_amitlevy" target="_blank"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-        <a href="https://www.facebook.com/amit.levy2" target="_blank"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <div class="footer-socials social-icons">
+        <a href="https://orcid.org/0000-0002-2286-8228" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a>
+        <a href="https://huji.academia.edu/AmitLevy" target="_blank" rel="noopener" aria-label="Academia.edu" title="Academia.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.033 21.18L13.77.459H7.869l1.049 2.623L1.836 21.18C1.574 22.098.787 22.23 0 22.361v1.18h6.82v-1.18C4.984 22.23 3.934 21.967 4.721 20c.131-.131.656-1.574 1.311-3.41h8.393l1.18 3.016c.131.525.262.918.262 1.311 0 1.049-.918 1.443-2.623 1.443v1.18H24v-1.18c-.918-.13-1.705-.393-1.967-1.18zM6.82 14.361a363.303 363.303 0 0 0 3.279-8.525l3.41 8.525H6.82z"/></svg></a>
+        <a href="https://x.com/_amitlevy" target="_blank" rel="noopener" aria-label="X (@_amitlevy)" title="X (@_amitlevy)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+        <a href="https://www.facebook.com/amit.levy2" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
     </div>
     <p style="margin-top: 5rem; opacity: 0.5; font-size: 0.95rem;">&copy; 2026 ד"ר עמית לוי. אוניברסיטת תל אביב.</p>
 </footer>
