@@ -54,7 +54,7 @@ T = {
     all_reviews='Alle Rezensionen',
     media='Medien &amp; Gespräche',
     media_cards=[('The Tel Aviv Review (TLV1)', '„How do you say Orientalism in Hebrew?“ – ein Interview über die intellektuellen Wurzeln der israelischen Nahoststudien (Englisch).'),
-                 ('Gespräch mit Arie Dubnov', 'Tauber Institute Author Conversations: über die Wanderung von Wissen und das deutsch-jüdische Erbe (Englisch).')],
+                 ('Gespräch mit Arie M. Dubnov', 'Tauber Institute Author Conversations: über die Wanderung von Wissen und das deutsch-jüdische Erbe (Englisch).')],
     pubs='Publikationen',
     pubs_text='Meine vollständige Publikationsliste – Bücher, Aufsätze, Buchkapitel und Rezensionen auf Englisch, Hebräisch und Deutsch – finden Sie auf der englischen Seite.',
     pubs_extra=('Auf Deutsch', [
@@ -95,7 +95,7 @@ T = {
     all_reviews='جميع المراجعات',
     media='حوارات ولقاءات',
     media_cards=[('<span lang="en" dir="ltr">The Tel Aviv Review (TLV1)</span>', 'مقابلة بعنوان «<span lang="en" dir="ltr">How do you say Orientalism in Hebrew?</span>» حول الجذور الفكرية لدراسات الشرق الأوسط في إسرائيل (بالإنجليزية).'),
-                 ('حوار مع أرييه دوبنوف', 'ضمن سلسلة حوارات المؤلفين في معهد تاوبر: عن انتقال المعرفة والإرث اليهودي الألماني (بالإنجليزية).')],
+                 ('حوار مع أرييه م. دوبنوف', 'ضمن سلسلة حوارات المؤلفين في معهد تاوبر: عن انتقال المعرفة والإرث اليهودي الألماني (بالإنجليزية).')],
     pubs='المنشورات',
     pubs_text='تجدون القائمة الكاملة لمنشوراتي — الكتب والمقالات وفصول الكتب والمراجعات، بالإنجليزية والعبرية والألمانية — في الصفحة الإنجليزية.',
     pubs_extra=None,
@@ -198,7 +198,7 @@ def build(code):
             f'        </div>\n        <details class="all-reviews">\n            <summary>{t["all_reviews"]} (6)</summary>\n            {ul}\n        </details>\n    </div>\n\n    <div class="reception-container">')
     s = one(s, '<h3>Media &amp; Conversations</h3>', f'<h3>{t["media"]}</h3>')
     for (en_h, en_p), (h, p) in zip([('The Tel Aviv Review (TLV1)', r'["“]How do you say Orientalism in Hebrew\?["”].*?</p>'),
-                                     ('Conversation with Arie Dubnov', r'Tauber Institute Author Conversations:.*?</p>')], t['media_cards']):
+                                     ('Conversation with Arie M. Dubnov', r'Tauber Institute Author Conversations:.*?</p>')], t['media_cards']):
         s = one(s, f'<h4>{en_h}</h4>', f'<h4>{h}</h4>')
         s = rx(s, en_p, p + '</p>')
     s = one(s, '<h3>Praise</h3>', f'<h3>{t["praise"]}</h3>')

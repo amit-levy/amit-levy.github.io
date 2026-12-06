@@ -93,11 +93,11 @@
           "html": "<strong>Lior Sternfeld</strong>, <em>Journal of Israeli History</em> (2026)"
          },
          {
-          "name": "Arie Dubnov",
+          "name": "Arie M. Dubnov",
           "rest": "George L. Mosse Program in History Blog (2026)",
           "href": "https://mosseprogram.wisc.edu/2026/06/19/dubnov/",
           "read": "Read",
-          "html": "<strong>Arie Dubnov</strong>, George L. Mosse Program in History Blog (2026)"
+          "html": "<strong>Arie M. Dubnov</strong>, George L. Mosse Program in History Blog (2026)"
          },
          {
           "name": "Menachem Klein",
@@ -362,6 +362,20 @@
        "links": []
       },
       {
+       "year": "2018",
+       "title": "‘There is a need for a native quality Arabic speaker’: Isaac Shamosh, the First Oriental Lecturer in the School of Oriental Studies, 1936–1937",
+       "desc": "The Historical Archive of the Hebrew University Blog.",
+       "awards": [],
+       "reviews": null,
+       "links": [
+        {
+         "label": "Blog Post",
+         "href": "https://rosenzweig.huji.ac.il/book/%E2%80%9Cthere-need-native-quality-arabic-speaker%E2%80%9D-isaac-shamosh-first-oriental-lecturer",
+         "kind": "web"
+        }
+       ]
+      },
+      {
        "year": "Online",
        "title": "German Heritage in Word Cards: The Concordance of Classical Arabic Poetry in Jerusalem",
        "desc": "Mimeo: Blog der Doktorandinnen und Doktoranden am Dubnow-Institut.",
@@ -385,20 +399,6 @@
         {
          "label": "Blog Post",
          "href": "https://mimeo.dubnow.de/envisioning-a-hebrew-university/",
-         "kind": "web"
-        }
-       ]
-      },
-      {
-       "year": "Online",
-       "title": "‘There is a need for a native quality Arabic speaker’: Isaac Shamosh, the First Oriental Lecturer in the School of Oriental Studies, 1936–1937",
-       "desc": "The Historical Archive of the Hebrew University Blog.",
-       "awards": [],
-       "reviews": null,
-       "links": [
-        {
-         "label": "Blog Post",
-         "href": "https://rosenzweig.huji.ac.il/book/%E2%80%9Cthere-need-native-quality-arabic-speaker%E2%80%9D-isaac-shamosh-first-oriental-lecturer",
          "kind": "web"
         }
        ]
@@ -552,7 +552,7 @@
     "kind": "audio"
    },
    {
-    "title": "Conversation with Arie Dubnov",
+    "title": "Conversation with Arie M. Dubnov",
     "desc": "Tauber Institute Author Conversations: A deep dive into the migration of knowledge and German-Jewish heritage.",
     "href": "https://cdnapisec.kaltura.com/html5/html5lib/v2.101/mwEmbedFrame.php/p/4297403/uiconf_id/48867372/entry_id/1_o4xit5c4?wid=_4297403&iframeembed=true&playerId=kaltura_player&entry_id=1_o4xit5c4",
     "kind": "video"
@@ -590,11 +590,11 @@
      "html": "<strong>Lior Sternfeld</strong>, <em>Journal of Israeli History</em> (2026)"
     },
     {
-     "name": "Arie Dubnov",
+     "name": "Arie M. Dubnov",
      "rest": "George L. Mosse Program in History Blog (2026)",
      "href": "https://mosseprogram.wisc.edu/2026/06/19/dubnov/",
      "read": "Read",
-     "html": "<strong>Arie Dubnov</strong>, George L. Mosse Program in History Blog (2026)"
+     "html": "<strong>Arie M. Dubnov</strong>, George L. Mosse Program in History Blog (2026)"
     },
     {
      "name": "Menachem Klein",
@@ -768,11 +768,11 @@
           "html": "<strong>Lior Sternfeld</strong>, <em>Journal of Israeli History</em> (2026)"
          },
          {
-          "name": "Arie Dubnov",
+          "name": "Arie M. Dubnov",
           "rest": "George L. Mosse Program in History Blog (2026)",
           "href": "https://mosseprogram.wisc.edu/2026/06/19/dubnov/",
           "read": "Read",
-          "html": "<strong>Arie Dubnov</strong>, George L. Mosse Program in History Blog (2026)"
+          "html": "<strong>Arie M. Dubnov</strong>, George L. Mosse Program in History Blog (2026)"
          },
          {
           "name": "Menachem Klein",
@@ -978,6 +978,15 @@
        "year": "2024",
        "title": "Den Orient erforschen: Kontakte zwischen jüdischen und arabischen Gelehrten in der Mandatszeit",
        "desc": "Jüdische Geschichte & Kultur. Magazin des Dubnow-Instituts 8 (2024/2025): 28–29.",
+       "awards": [],
+       "reviews": null,
+       "links": [],
+       "ltr": true
+      },
+      {
+       "year": "2018",
+       "title": "Elyakim Gotthold Weil",
+       "desc": "Ad Acta: The Hebrew University, Jewish Scholars, and the Exile from Europe (with Tom Eshed).",
        "awards": [],
        "reviews": null,
        "links": [],
@@ -1354,7 +1363,7 @@
     "kind": "audio"
    },
    {
-    "title": "Gespräch mit Arie Dubnov",
+    "title": "Gespräch mit Arie M. Dubnov",
     "desc": "Tauber Institute Author Conversations: über die Wanderung von Wissen und das deutsch-jüdische Erbe (Englisch).",
     "href": "https://cdnapisec.kaltura.com/html5/html5lib/v2.101/mwEmbedFrame.php/p/4297403/uiconf_id/48867372/entry_id/1_o4xit5c4?wid=_4297403&iframeembed=true&playerId=kaltura_player&entry_id=1_o4xit5c4",
     "kind": "video"
@@ -1507,7 +1516,7 @@
     "kind": "audio"
    },
    {
-    "title": "حوار مع أرييه دوبنوف",
+    "title": "حوار مع أرييه م. دوبنوف",
     "desc": "ضمن سلسلة حوارات المؤلفين في معهد تاوبر: عن انتقال المعرفة والإرث اليهودي الألماني (بالإنجليزية).",
     "href": "https://cdnapisec.kaltura.com/html5/html5lib/v2.101/mwEmbedFrame.php/p/4297403/uiconf_id/48867372/entry_id/1_o4xit5c4?wid=_4297403&iframeembed=true&playerId=kaltura_player&entry_id=1_o4xit5c4",
     "kind": "video"
