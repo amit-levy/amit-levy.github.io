@@ -6,7 +6,7 @@ this script renders the same template for en / he / de / ar.
 
     python3 tools/build_preview.py          # from the site root
 """
-import json, os, sys
+import hashlib, json, os, sys
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,10 +29,16 @@ EN_SUB_TEXT = 'From German Scholarship to Middle Eastern Studies in Israel'
 EN_SUB = [('it', 'From'), ('sc', 'German Scholarship'), ('it', 'to'), ('sc', 'Middle Eastern Studies'), ('it', 'in'), ('sc', 'Israel')]
 FONT_LINK = ('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400'
              '&family=Heebo:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap')
-HE_COVER = 'https://www.magnespress.co.il/api/magnes/book/8610/cover?size=big'
+HE_COVER = 'cover-he.jpg'  # 760x1163, from the publisher's high-resolution cover
 EMAIL = 'amitlevy5@tauex.tau.ac.il'
 LEAVES = [('45%', '9%'), ('47%', '31%'), ('58%', '33%')]
 NEW = ' target="_blank" rel="noopener"'
+
+
+def asset(name):
+    """name?v=<content hash>, so browsers fetch a fresh copy whenever the file changes."""
+    with open(os.path.join(OUT, name), 'rb') as fh:
+        return '%s?v=%s' % (name, hashlib.md5(fh.read()).hexdigest()[:8])
 
 ICON = {
     'audio': '<svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v4M8.5 21.5h7"/></svg>',
@@ -157,7 +163,7 @@ def page(code):
     w(t['head'])
     w('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
     w('<link href="%s" rel="stylesheet">' % e(FONT_LINK))
-    w('<link rel="stylesheet" href="style.css">')
+    w('<link rel="stylesheet" href="%s">' % asset('style.css'))
     w('</head>')
     w('<body class="xp" dir="%s" style="%s">' % (t['dir'], e(style)))
     w('<a class="skip" href="#about">%s</a>' % e(ui['skip']))
@@ -207,8 +213,10 @@ def page(code):
 
     # book
     w('<section id="book" class="book"><div class="wrap book-grid">')
-    cover = HE_COVER if t.get('hebrewCover') else '../book-cover.jpg'
-    w('<img class="cover" src="%s" alt="%s" width="380" height="570" loading="lazy">' % (e(cover), e(t['coverAlt'])))
+    if t.get('hebrewCover'):
+        w('<img class="cover" src="%s" alt="%s" width="760" height="1163" style="aspect-ratio:760/1163" loading="lazy">' % (HE_COVER, e(t['coverAlt'])))
+    else:
+        w('<img class="cover" src="../book-cover.jpg" alt="%s" width="380" height="570" loading="lazy">' % e(t['coverAlt']))
     w('<div style="display:flex;flex-direction:column;gap:26px">')
     w('<span class="award">%s%s</span>' % (AWARD_SVG, e(t['banner'])))
     w('<h2 class="cap">%s</h2>' % e(t['bookTitle']))
@@ -268,7 +276,7 @@ def page(code):
     w('<div class="socs dark" style="justify-content:center;padding-top:8px">%s</div>' % ''.join(soc))
     w('<p style="margin:40px 0 0;font-family:%s;font-size:13px;letter-spacing:0.1em;color:#A9B2B0">%s</p>' % (e(f['display']), e(t['copy'])))
     w('</div></footer>')
-    w('<script src="site.js" defer></script>')
+    w('<script src="%s" defer></script>' % asset('site.js'))
     w('</body>\n</html>\n')
     return '\n'.join(o)
 

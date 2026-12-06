@@ -238,3 +238,6 @@ html.js .xp .pcat[hidden],html.js .xp .pub[hidden],.xp .nohits[hidden]{display:n
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.xp .hdr-bar{transition:none}}
 
 .xp[dir=rtl] .about em{font-weight:500}
+
+/* covers: let width + aspect-ratio set the height (the img width/height attributes are only for layout reservation) */
+.xp .cover{height:auto}
