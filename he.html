@@ -227,13 +227,16 @@
         .status-label { display: inline-block; font-size: 0.85rem; color: var(--accent); font-weight: 900; margin-bottom: 1rem; border-right: 3px solid var(--accent); padding-right: 10px; }
 
         footer { background: var(--primary-dark); color: white; padding: 10rem 2rem; text-align: center; }
-        .ex-libris { position: relative; width: 170px; aspect-ratio: 640 / 506; margin: 0 auto 3rem; opacity: 0.9; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+        .ex-libris { position: relative; width: 170px; aspect-ratio: 640 / 506; margin: 0 auto 3rem; opacity: 0.9; transition: transform 0.5s ease; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+        .ex-libris:hover { transform: translateY(-1px); }
         .xl-art, .xl-layer { position: absolute; inset: 0; }
         .xl-layer { background: #d9a441; -webkit-mask: url(ex-libris.png) center / contain no-repeat; mask: url(ex-libris.png) center / contain no-repeat; }
         .xl-base { -webkit-mask-image: url(ex-libris-base.png); mask-image: url(ex-libris-base.png); }
         .xl-bird { -webkit-mask-image: url(ex-libris-bird.png); mask-image: url(ex-libris-bird.png); transform-origin: 82% 72%; }
         .xl-base, .xl-bird, .ex-libris.flying .xl-full { visibility: hidden; }
         .ex-libris.flying .xl-base, .ex-libris.flying .xl-bird { visibility: visible; }
+        .xl-leaf { position: absolute; width: 16px; height: 16px; margin: -8px; color: #d9a441; pointer-events: none; }
+        .xl-leaf svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
         .xl-seed { position: absolute; left: 68%; top: 40%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #d9a441; pointer-events: none; }
         footer h2 { font-size: 4rem; font-weight: 900; margin-bottom: 2rem; }
         .footer-email { color: var(--accent); font-size: 2.5rem; text-decoration: none; font-family: 'Rubik', sans-serif; border-bottom: 2px solid var(--accent); }

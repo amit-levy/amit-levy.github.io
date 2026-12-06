@@ -1,4 +1,4 @@
-// A small easter egg in the footer: each click on the ex libris plays the next of three animations.
+// A small easter egg in the footer: each click on the ex libris plays the next of four animations.
 (() => {
     const el = document.querySelector('.ex-libris');
     if (!el || !el.animate) return;
@@ -6,6 +6,7 @@
     const bird = el.querySelector('.xl-bird');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let step = 0, busy = false;
+    const acts = [fly, spin, seeds, leaves];
 
     // 1. The hummingbird hovers, darts off, turns around and comes back to its flower.
     function fly() {
@@ -56,6 +57,33 @@
         return Promise.all([shake, ...falls]);
     }
 
+    // 4. A couple of leaves come loose from the branches and drift down.
+    const LEAF = '<svg viewBox="0 0 24 24"><path d="M3 21c0-9 6-16 18-18-1 12-8 18-18 18z"/><path d="M3 21C8 15 12 11 17 7"/></svg>';
+    function leaves() {
+        const sway = art.animate([
+            { transform: 'rotate(0)' }, { transform: 'rotate(-1.5deg)' }, { transform: 'rotate(1deg)' }, { transform: 'rotate(0)' }
+        ], { duration: 700, easing: 'ease-in-out' }).finished;
+        const spots = [[45, 9], [47, 31], [58, 33]];
+        const falls = spots.map(([x, y], i) => {
+            const l = document.createElement('span');
+            l.className = 'xl-leaf';
+            l.innerHTML = LEAF;
+            l.style.left = x + '%'; l.style.top = y + '%';
+            el.appendChild(l);
+            const d = Math.random() < 0.5 ? -1 : 1, r0 = Math.random() * 60 - 30;
+            const a = l.animate([
+                { transform: `translate(0, 0) rotate(${r0}deg)`, opacity: 0 },
+                { transform: `translate(${d * 6}px, 8px) rotate(${r0 + d * 25}deg)`, opacity: 1, offset: 0.12 },
+                { transform: `translate(${-d * 14}px, 35px) rotate(${r0 - d * 20}deg)`, offset: 0.35 },
+                { transform: `translate(${d * 16}px, 65px) rotate(${r0 + d * 30}deg)`, offset: 0.6 },
+                { transform: `translate(${-d * 8}px, 95px) rotate(${r0 - d * 10}deg)`, opacity: 0.8, offset: 0.82 },
+                { transform: `translate(${d * 4}px, 120px) rotate(${r0 + d * 15}deg)`, opacity: 0 }
+            ], { duration: 3600 + Math.random() * 800, delay: 300 + i * 450, easing: 'ease-in-out', fill: 'backwards' });
+            return a.finished.then(() => l.remove());
+        });
+        return Promise.all([sway, ...falls]);
+    }
+
     // Reduced motion: just a soft pulse.
     function pulse() {
         return art.animate([{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }], { duration: 700 }).finished;
@@ -64,8 +92,8 @@
     el.addEventListener('click', () => {
         if (busy) return;
         busy = true;
-        const play = reduce.matches ? pulse : [fly, spin, seeds][step];
-        step = (step + 1) % 3;
+        const play = reduce.matches ? pulse : acts[step];
+        step = (step + 1) % acts.length;
         play().finally(() => { busy = false; });
     });
 })();
