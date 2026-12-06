@@ -24,14 +24,14 @@
             { transform: 'translate(18px, -8px)', offset: 0.86 },
             { transform: 'translate(4px, -3px)', offset: 0.93 },
             { transform: 'translate(0, 0)' }
-        ], { duration: 2600, easing: 'ease-in-out' });
+        ], { duration: 4200, easing: 'ease-in-out' });
         return a.finished.then(() => el.classList.remove('flying'));
     }
 
     // 2. The diamond turns once around, with a little overshoot.
     function spin() {
         return art.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }],
-            { duration: 1500, easing: 'cubic-bezier(.6, -0.25, .3, 1.25)' }).finished;
+            { duration: 2000, easing: 'cubic-bezier(.6, -0.25, .3, 1.25)' }).finished;
     }
 
     // 3. The open pomegranate shakes and spills its seeds.
