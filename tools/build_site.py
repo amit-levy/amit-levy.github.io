@@ -116,9 +116,10 @@ def pub_li(it, code):
     if it.get('reviews') and it['reviews'].get('items'):
         rev = ('<details class="revs sm"><summary>%s</summary><ul>%s</ul></details>'
                % (e(it['reviews']['summary']), ''.join(review_li(r) for r in it['reviews']['items'])))
-    return ('<li class="pub"><span class="yr">%s</span><div><h4 class="t" dir="auto" style="font-weight:400">%s</h4>'
+    # items flagged ltr (English/German entries on the Hebrew page) read and align left-to-right
+    return ('<li class="pub"><span class="yr">%s</span><div%s><h4 class="t" dir="auto" style="font-weight:400">%s</h4>'
             '%s%s%s</div></li>'
-            % (e(it.get('year')), it['title'], '<p class="d" dir="auto">%s</p>' % it['desc'] if it.get('desc') else '',
+            % (e(it.get('year')), ' dir="ltr" class="ltr"' if it.get('ltr') else '', it['title'], '<p class="d" dir="auto">%s</p>' % it['desc'] if it.get('desc') else '',
                '<div class="meta">%s</div>' % meta if meta else '', rev))
 
 

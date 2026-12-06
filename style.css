@@ -132,6 +132,7 @@
 .xp .pub .t{font-size:calc(23px * var(--bscale,1));line-height:1.3;margin:0}
 .xp .pub .d{font-size:17px;color:var(--muted);margin:6px 0 0}
 .xp[dir=rtl] .pub .t,.xp[dir=rtl] .pub .d{text-align:right}
+.xp[dir=rtl] .pub .ltr .t,.xp[dir=rtl] .pub .ltr .d{text-align:left}
 .xp .pub .meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
 .xp .pub .aw{font-family:var(--display);font-size:12px;letter-spacing:.06em;padding:5px 10px;background:var(--paper);color:var(--rust)}
 .xp[dir=rtl] .pub .aw{font-size:14px;letter-spacing:0}
