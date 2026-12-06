@@ -50,7 +50,7 @@
                 { transform: 'translate(0, 0) scale(0.4)', opacity: 0 },
                 { transform: `translate(${dx * 0.35}px, ${-up}px) scale(1)`, opacity: 1, offset: 0.25 },
                 { transform: `translate(${dx}px, ${dy}px) scale(0.8)`, opacity: 0 }
-            ], { duration: 1200 + Math.random() * 600, delay: 250 + Math.random() * 250, easing: 'cubic-bezier(.3, .1, .6, 1)', fill: 'backwards' });
+            ], { duration: 1700 + Math.random() * 700, delay: 250 + Math.random() * 250, easing: 'cubic-bezier(.3, .1, .6, 1)', fill: 'backwards' });
             falls.push(a.finished.then(() => s.remove()));
         }
         return Promise.all([shake, ...falls]);
