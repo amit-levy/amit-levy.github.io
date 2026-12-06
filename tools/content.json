@@ -354,6 +354,14 @@
        "links": []
       },
       {
+       "year": "2018",
+       "title": "Elyakim Gotthold Weil",
+       "desc": "Ad Acta: The Hebrew University, Jewish Scholars, and the Exile from Europe (with Tom Eshed).",
+       "awards": [],
+       "reviews": null,
+       "links": []
+      },
+      {
        "year": "Online",
        "title": "German Heritage in Word Cards: The Concordance of Classical Arabic Poetry in Jerusalem",
        "desc": "Mimeo: Blog der Doktorandinnen und Doktoranden am Dubnow-Institut.",
@@ -380,14 +388,6 @@
          "kind": "web"
         }
        ]
-      },
-      {
-       "year": "2018",
-       "title": "Elyakim Gotthold Weil",
-       "desc": "Ad Acta: The Hebrew University, Jewish Scholars, and the Exile from Europe (with Tom Eshed).",
-       "awards": [],
-       "reviews": null,
-       "links": []
       },
       {
        "year": "Online",
@@ -528,17 +528,17 @@
   "praiseHeading": "Praise",
   "praise": [
    {
-    "text": "\"An engaging story of German Jewish Orientalists... Levy explores the dilemmas faced by these scholars and the tensions between European traditions and Middle Eastern reality.\"",
+    "text": "“An engaging story of German Jewish Orientalists… Levy explores the dilemmas faced by these scholars and the tensions between European traditions and Middle Eastern reality.”",
     "name": "Hillel Cohen",
     "aff": "Hebrew University of Jerusalem"
    },
    {
-    "text": "\"A fine model for how to write a fair-minded history of academic institutions in the post-colonial world.\"",
+    "text": "“A fine model for how to write a fair-minded history of academic institutions in the post-colonial world.”",
     "name": "Suzanne L. Marchand",
     "aff": "Louisiana State University"
    },
    {
-    "text": "\"Levy deserves special praise for providing a nuanced history that will be received with great interest... for anyone interested in Orientalism.\"",
+    "text": "“Levy deserves special praise for providing a nuanced history that will be received with great interest… for anyone interested in Orientalism.”",
     "name": "Zvi Ben-Dor Benite",
     "aff": "New York University"
    }
@@ -547,7 +547,7 @@
   "media": [
    {
     "title": "The Tel Aviv Review (TLV1)",
-    "desc": "\"How do you say Orientalism in Hebrew?\" — An interview with Dr. Amit Levy on the intellectual roots of Israeli Middle Eastern Studies.",
+    "desc": "“How do you say Orientalism in Hebrew?” — An interview with Dr. Amit Levy on the intellectual roots of Israeli Middle Eastern Studies.",
     "href": "https://tlv1.fm/the-tel-aviv-review/2025/05/26/how-do-you-say-orientalism-in-hebrew/",
     "kind": "audio"
    },
@@ -909,8 +909,8 @@
       },
       {
        "year": "2016",
-       "title": "'השייח': ניגודים ויזואליים ונרטיביים בדרך להבנת האוריינטליזם האמריקני בשלושה עשורי ניתוח",
-       "desc": "סליל: כתב עת להיסטוריה, קולנוע וטלוויזיה 10 (2016), עמ' 39-57.",
+       "title": "׳השייח׳: ניגודים ויזואליים ונרטיביים בדרך להבנת האוריינטליזם האמריקני בשלושה עשורי ניתוח",
+       "desc": "סליל: כתב עת להיסטוריה, קולנוע וטלוויזיה 10 (2016), עמ׳ 39–57.",
        "awards": [],
        "reviews": null,
        "links": [
@@ -923,8 +923,8 @@
       },
       {
        "year": "2015",
-       "title": "׳מַעלֶש, נסתדר׳: ערבית בפולקלור הפלמ”ח של שנות הארבעים",
-       "desc": "היה היה: במה צעירה להיסטוריה 11 (2015), עמ' 46-66.",
+       "title": "׳מַעלֶש, נסתדר׳: ערבית בפולקלור הפלמ״ח של שנות הארבעים",
+       "desc": "היה היה: במה צעירה להיסטוריה 11 (2015), עמ׳ 46–66.",
        "awards": [],
        "reviews": null,
        "links": [
@@ -944,7 +944,16 @@
       {
        "year": "2020",
        "title": "A Discipline in a Suitcase: The Scientific Nachlass of Josef Horovitz",
-       "desc": "In Elisabeth Gallas et al. (eds.), Contested Heritage (Vandenhoeck & Ruprecht), 117–27.",
+       "desc": "In Elisabeth Gallas et al. (eds.), Contested Heritage: Jewish Cultural Property after 1945 (Göttingen: Vandenhoeck & Ruprecht), 117–27.",
+       "awards": [],
+       "reviews": null,
+       "links": [],
+       "ltr": true
+      },
+      {
+       "year": "2018",
+       "title": "Der wissenschaftliche Nachlass von Josef Horovitz",
+       "desc": "In: Deutsches Literaturarchiv Marbach, Archives of German–Jewish Scholarship (2018).",
        "awards": [],
        "reviews": null,
        "links": [],
@@ -954,15 +963,6 @@
        "year": "2016",
        "title": "Israel. Orientalist Collections at the National Library of Israel",
        "desc": "Geschichte der Germanistik 49/50: 147–48.",
-       "awards": [],
-       "reviews": null,
-       "links": [],
-       "ltr": true
-      },
-      {
-       "year": "2018",
-       "title": "Der wissenschaftliche Nachlass von Josef Horovitz",
-       "desc": "In: Deutsches Literaturarchiv Marbach (2018).",
        "awards": [],
        "reviews": null,
        "links": [],

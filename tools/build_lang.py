@@ -197,7 +197,7 @@ def build(code):
     s = one(s, '        </div>\n    </div>\n\n    <div class="reception-container">',
             f'        </div>\n        <details class="all-reviews">\n            <summary>{t["all_reviews"]} (6)</summary>\n            {ul}\n        </details>\n    </div>\n\n    <div class="reception-container">')
     s = one(s, '<h3>Media &amp; Conversations</h3>', f'<h3>{t["media"]}</h3>')
-    for (en_h, en_p), (h, p) in zip([('The Tel Aviv Review (TLV1)', r'"How do you say Orientalism in Hebrew\?".*?</p>'),
+    for (en_h, en_p), (h, p) in zip([('The Tel Aviv Review (TLV1)', r'["“]How do you say Orientalism in Hebrew\?["”].*?</p>'),
                                      ('Conversation with Arie Dubnov', r'Tauber Institute Author Conversations:.*?</p>')], t['media_cards']):
         s = one(s, f'<h4>{en_h}</h4>', f'<h4>{h}</h4>')
         s = rx(s, en_p, p + '</p>')

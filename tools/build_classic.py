@@ -180,6 +180,8 @@ ASSETS = r'(portrait\.jpg|book-cover\.jpg|cover-he\.jpg|ex-libris\.js|ex-libris(
 
 def finish(s):
     """Hidden backup: not indexed; shared images and scripts come from the site root."""
+    year = str(__import__('datetime').date.today().year)
+    s = re.sub(r'(&copy;|©)(\s*)\d{4}', lambda m: m.group(1) + m.group(2) + year, s)  # copyright: build year
     s = s.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n    <meta name="robots" content="noindex, nofollow">', 1)
     s = re.sub(r'(src|href)="%s"' % ASSETS, r'\1="../\2"', s)
     s = re.sub(r'url\((["\']?)%s' % ASSETS, r'url(\1../\2', s)

@@ -13,6 +13,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = ROOT
 C = json.load(open(os.path.join(ROOT, 'tools', 'content.json'), encoding='utf-8'))
 C.pop('_readme', None)
+# the copyright line always shows the year the site was built
+import datetime, re
+YEAR = str(datetime.date.today().year)
+for _k in ('en', 'he', 'de', 'ar'):
+    C[_k]['copy'] = re.sub(r'(©\s*)\d{4}', r'\g<1>' + YEAR, C[_k]['copy'])
 # lists that are identical on the English, German and Arabic pages are stored once, under "en"
 for _k in ('de', 'ar'):
     C[_k]['quotes'] = [dict(q, read=C[_k]['readLabel']) for q in C['en']['quotes']]
