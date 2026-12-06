@@ -210,6 +210,8 @@ body.xp{margin:0}
 
 /* taller portrait from the full-resolution original */
 .xp .portrait img{aspect-ratio:4/5;object-position:50% 30%;height:auto}
+/* when the hero stacks (tablets), keep the photo portrait-sized rather than full-width */
+.xp .portrait{max-width:560px;width:100%}
 .xp .hero{padding-block:48px 104px}
 
 /* publications: tabs + search need JS; without it every category is listed under its heading */

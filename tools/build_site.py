@@ -177,9 +177,9 @@ def page(code):
 
     # header
     w('<header class="hdr-bar"><div class="wrap hdr">')
-    w('<a href="#top" class="cap navlnk" style="font-size:17px;font-weight:400;text-decoration:none">%s</a>' % e(t['name']))
+    w('<a href="#hero" class="cap navlnk" style="font-size:17px;font-weight:400;text-decoration:none">%s</a>' % e(t['name']))
     w('<nav aria-label="%s" class="cap" style="font-weight:400">' % e(ui['main_nav']))
-    for href, label in zip(('#about', '#book', '#publications'), t['nav']):
+    for href, label in zip(('#about', '#book-section', '#publications'), t['nav']):
         w('<a href="%s" class="lnk navlnk">%s</a>' % (href, e(label)))
     w('</nav>')
     w('<nav aria-label="%s" class="langs">' % e(ui['lang_nav']))
@@ -191,7 +191,7 @@ def page(code):
     w('<main>')
 
     # hero
-    w('<section id="top" class="wrap hero"><div style="display:flex;flex-direction:column;gap:30px">')
+    w('<section id="hero" class="wrap hero"><div style="display:flex;flex-direction:column;gap:30px">')
     w('<h1 class="cap" style="color:#1F2A2A">%s</h1>' % ''.join('<span style="display:block">%s</span>' % e(x) for x in t['name'].split(' ')))
     if code in TAGS:
         w('<p class="tagline">%s</p>' % ''.join('<span style="display:block">%s</span>' % parts(line) for line in TAGS[code]))
@@ -219,7 +219,7 @@ def page(code):
     w('</div></section>')
 
     # book
-    w('<section id="book" class="book"><div class="wrap book-grid">')
+    w('<section id="book-section" class="book"><div class="wrap book-grid">')
     if t.get('hebrewCover'):
         w('<img class="cover" src="%s" alt="%s" width="760" height="1163" style="aspect-ratio:760/1163" loading="lazy">' % (HE_COVER, e(t['coverAlt'])))
     else:
