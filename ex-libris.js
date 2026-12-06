@@ -4,6 +4,7 @@
     if (!el || !el.animate) return;
     const art = el.querySelector('.xl-art');
     const bird = el.querySelector('.xl-bird');
+    const patch = el.querySelector('.xl-patch');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let step = 0, busy = false;
     const acts = [fly, spin, seeds, leaves];
@@ -26,6 +27,11 @@
             { transform: 'translate(4px, -3px)', offset: 0.93 },
             { transform: 'translate(0, 0)' }
         ], { duration: 4200, easing: 'ease-in-out' });
+        // the stretch of the diamond's edge hidden behind the bird shows only while the bird is away
+        patch.animate([
+            { opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1, offset: 0.28 },
+            { opacity: 1, offset: 0.74 }, { opacity: 0, offset: 0.82 }, { opacity: 0 }
+        ], { duration: 4200 });
         return a.finished.then(() => el.classList.remove('flying'));
     }
 

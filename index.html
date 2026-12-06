@@ -654,9 +654,10 @@
         .xl-art, .xl-layer { position: absolute; inset: 0; }
         .xl-layer { background: #d9a441; -webkit-mask: url(ex-libris.png) center / contain no-repeat; mask: url(ex-libris.png) center / contain no-repeat; }
         .xl-base { -webkit-mask-image: url(ex-libris-base.png); mask-image: url(ex-libris-base.png); }
+        .xl-patch { -webkit-mask-image: url(ex-libris-patch.png); mask-image: url(ex-libris-patch.png); opacity: 0; }
         .xl-bird { -webkit-mask-image: url(ex-libris-bird.png); mask-image: url(ex-libris-bird.png); transform-origin: 82% 72%; }
-        .xl-base, .xl-bird, .ex-libris.flying .xl-full { visibility: hidden; }
-        .ex-libris.flying .xl-base, .ex-libris.flying .xl-bird { visibility: visible; }
+        .xl-base, .xl-patch, .xl-bird, .ex-libris.flying .xl-full { visibility: hidden; }
+        .ex-libris.flying .xl-base, .ex-libris.flying .xl-patch, .ex-libris.flying .xl-bird { visibility: visible; }
         .xl-leaf { position: absolute; width: 16px; height: 16px; margin: -8px; color: #d9a441; pointer-events: none; }
         .xl-leaf svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
         .xl-seed { position: absolute; left: 68%; top: 40%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #d9a441; pointer-events: none; }
@@ -1174,7 +1175,7 @@
 
 <footer>
     <div class="ex-libris" aria-hidden="true">
-        <div class="xl-art"><span class="xl-layer xl-full"></span><span class="xl-layer xl-base"></span><span class="xl-layer xl-bird"></span></div>
+        <div class="xl-art"><span class="xl-layer xl-full"></span><span class="xl-layer xl-base"></span><span class="xl-layer xl-patch"></span><span class="xl-layer xl-bird"></span></div>
     </div>
     <h2>Let's Connect!</h2>
     <p>Inquiries regarding research collaborations or <i>A New Orient</i>.</p>
