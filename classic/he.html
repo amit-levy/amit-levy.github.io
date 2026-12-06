@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Standard SEO -->
+    <title>ד"ר עמית לוי | היסטוריה של ידע והגירה</title>
+    <meta name="description" content="ד״ר עמית לוי הוא מרצה בכיר בחוג להיסטוריה של המזרח התיכון ואפריקה באוניברסיטת תל אביב, ומתמחה בהיסטוריה של הידע, הגירה ולימודי המזרח התיכון.">
+    <link rel="canonical" href="https://amitlevy.me/he.html">
+    <link rel="alternate" hreflang="en" href="https://amitlevy.me/">
+    <link rel="alternate" hreflang="he" href="https://amitlevy.me/he.html">
+    <link rel="alternate" hreflang="de" href="https://amitlevy.me/de.html">
+    <link rel="alternate" hreflang="ar" href="https://amitlevy.me/ar.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://amitlevy.me/he.html">
+    <meta property="og:title" content="ד״ר עמית לוי | היסטוריה של ידע והגירה">
+    <meta property="og:image" content="https://amitlevy.me/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&family=Assistant:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1b3a4b;
+            --primary-dark: #132a36;
+            --accent: #c49b66;
+            --bg: #fdfbf7;
+            --text: #1e293b;
+            --muted: #64748b;
+            --sand: #f4f1ea;
+            --glass: rgba(253, 251, 247, 0.98);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUpFade { to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); } 
+            40% { transform: translateY(-10px) translateX(-50%); } 
+            60% { transform: translateY(-5px) translateX(-50%); } 
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Rubik', sans-serif; }
+
+        #progress-bar {
+            position: fixed;
+            top: 0; right: 0; height: 3px;
+            background: var(--accent);
+            width: 0%; z-index: 2000;
+            transition: width 0.1s ease;
+        }
+
+        /* Navigation - Central Alignment like the English site */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 1.5rem 0; transition: var(--transition);
+            background: transparent;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav.scrolled {
+            background: var(--glass);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(27, 58, 75, 0.1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            display: flex;
+            justify-content: center;
+            gap: 45px;
+            width: auto;
+        }
+
+        nav a {
+            text-decoration: none; color: var(--primary);
+            font-weight: 700; font-size: 0.95rem;
+            position: relative; padding: 5px 0; cursor: pointer;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a::after {
+            content: ''; position: absolute; bottom: 0; right: 0;
+            width: 0; height: 2px; background: var(--accent); transition: width 0.3s;
+        }
+
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a.active { color: var(--accent); }
+
+        /* Language Switch - Fixed to Top Left */
+        /* Globe language menu */
+        .lang-menu { position: relative; align-self: center; margin-inline-start: 6px; }
+        .lang-toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid rgba(15, 23, 42, 0.2); border-radius: 999px; padding: 5px 11px 5px 9px; color: var(--primary); font: 600 0.72rem/1 'Rubik', sans-serif; letter-spacing: 1px; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+        .lang-toggle:hover, .lang-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+        .lang-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .lang-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; display: block; }
+        .lang-list { position: absolute; top: calc(100% + 10px); inset-inline-end: 0; min-width: 160px; list-style: none; margin: 0; padding: 6px; background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 6px; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14); z-index: 1100; }
+        .lang-list[hidden] { display: none; }
+        nav .lang-list a { display: flex; align-items: center; padding: 9px 12px; border-radius: 4px; text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 500; color: var(--primary); white-space: nowrap; text-decoration: none; }
+        nav .lang-list a::after { display: none; }
+        nav .lang-list a:hover, nav .lang-list a:focus-visible { background: var(--sand); outline: none; }
+        nav .lang-list a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+        nav .lang-list a[aria-current="page"]::before { content: '✓'; font-size: 0.8rem; margin-inline-end: 8px; }
+        nav .lang-list a:not([aria-current])::before { content: ''; width: 0.8rem; margin-inline-end: 8px; }
+        .nav-container { align-items: baseline; }
+
+
+        /* Hero */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: radial-gradient(circle at 10% 10%, #e0f2f1 0%, transparent 40%),
+                        radial-gradient(circle at 90% 90%, var(--sand) 0%, transparent 40%);
+            padding: 0 1.5rem;
+        }
+
+        .hero h1 { font-size: clamp(3.5rem, 12vw, 7.5rem); font-weight: 900; color: var(--primary); line-height: 1; transform: translateY(40px); opacity: 0; animation: slideUpFade 1s forwards 0.2s; }
+        .hero p { 
+            font-size: clamp(1.4rem, 5vw, 2.4rem); 
+            color: var(--accent); 
+            font-weight: 400; 
+            margin-top: 15px;
+            transform: translateY(40px); opacity: 0; animation: slideUpFade 1s forwards 0.4s;
+        }
+
+        .scroll-indicator {
+            position: absolute; bottom: 40px; left: 50%;
+            transform: translateX(-50%); animation: bounce 2s infinite; color: var(--muted);
+        }
+
+        section { padding: 10rem 1.5rem; max-width: 1150px; margin: 0 auto; transition: opacity 0.8s ease, transform 0.8s ease; }
+        section:not(.visible) { opacity: 0; transform: translateY(30px); }
+
+        /* About Grid */
+        .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6rem; align-items: flex-start; }
+        .sidebar-card { background: var(--sand); padding: 4rem 2.5rem; border-radius: 2px; position: sticky; top: 150px; border-right: 4px solid var(--primary); }
+        .profile-img { width: 100%; filter: grayscale(100%); transition: var(--transition); border: 1px solid rgba(0,0,0,0.05); margin-bottom: 2rem; }
+        .sidebar-card:hover .profile-img { filter: grayscale(0%); transform: scale(1.02); }
+
+        .tag { font-family: 'Rubik', sans-serif; font-size: 0.85rem; font-weight: 500; background: var(--primary); color: white; padding: 6px 14px; border-radius: 2px; margin: 0 0 6px 6px; display: inline-block; }
+
+        .content-body h2 { font-size: 4rem; margin-bottom: 2.5rem; color: var(--primary-dark); font-weight: 900; }
+        .content-body p { font-size: 1.45rem; margin-bottom: 2rem; text-align: justify; font-weight: 400; color: var(--text); }
+
+        .sidebar-links { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 15px; }
+        .sidebar-links a { color: var(--primary); text-decoration: none; font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 12px; transition: var(--transition); }
+        .sidebar-links a:hover { color: var(--accent); transform: translateX(-8px); }
+        .sidebar-links svg { width: 18px; height: 18px; fill: currentColor; }
+
+        /* Book Layout */
+        .book-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; background: var(--primary); color: white; padding: 7rem 6rem; border-radius: 4px; position: relative; }
+        .book-info h2 { font-size: 4.2rem; line-height: 1; margin-bottom: 0.8rem; font-weight: 900; color: var(--accent); }
+        .book-description { font-size: 1.25rem; line-height: 1.8; font-weight: 300; text-align: justify; margin-bottom: 2.5rem; color: rgba(255, 255, 255, 0.95); }
+        .btn-gold { display: inline-block; background: var(--accent); color: var(--primary-dark); padding: 1.2rem 3rem; text-decoration: none; font-weight: 800; transition: var(--transition); font-size: 1.1rem; border: 2px solid var(--accent); cursor: pointer; }
+        .btn-gold:hover { background: transparent; color: var(--accent); transform: translateY(-5px); }
+
+        .book-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 1000px; }
+        .book-cover-frame {
+            width: 100%; max-width: 380px;
+            box-shadow: -40px 40px 80px rgba(0,0,0,0.5);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+            cursor: pointer; transform-style: preserve-3d;
+        }
+        .book-cover-frame:hover { transform: rotateY(15deg) scale(1.08); box-shadow: -60px 60px 100px rgba(0,0,0,0.6); }
+        .book-cover-frame img { width: 100%; display: block; border-right: 15px solid rgba(0,0,0,0.2); }
+
+        /* Praise & Media */
+        .reception-container { margin-top: 6rem; display: grid; grid-template-columns: 1.5fr 1fr; gap: 5rem; }
+        .praise h3, .media-links h3 { font-size: 2.6rem; color: var(--primary); margin-bottom: 3rem; border-bottom: 2px solid var(--accent); display: inline-block; }
+        .blurb { margin-bottom: 3.5rem; padding-right: 25px; border-right: 4px solid var(--sand); }
+        .blurb p { font-family: 'Rubik', sans-serif; font-size: 1.35rem; font-style: italic; color: #334155; line-height: 1.6; margin-bottom: 10px; }
+        .blurb cite { font-weight: 800; color: var(--accent); font-size: 1.05rem; }
+        .blurb cite span { font-weight: 400; color: var(--muted); display: block; font-size: 0.95rem; margin-top: 4px; }
+
+        .media-card { background: var(--sand); padding: 1.5rem; margin-bottom: 1.5rem; display: flex; gap: 1.5rem; text-decoration: none; color: inherit; transition: var(--transition); }
+        .media-card:hover { transform: translateX(-10px); background: #eeebe1; }
+        .media-icon { flex-shrink: 0; color: var(--accent); line-height: 0; }
+        .media-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* Publications */
+        .pub-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4rem; border-bottom: 3px solid var(--primary); padding-bottom: 2rem; flex-wrap: wrap; }
+        .pub-header h2 { font-size: 4.5rem; font-weight: 900; color: var(--primary); }
+        #searchBar { border: none; background: var(--sand); padding: 15px 25px; border-radius: 40px; font-family: 'Assistant'; font-size: 1.1rem; width: 350px; outline: none; }
+
+        .pub-sub-nav { display: flex; gap: 25px; padding: 1.5rem 0; border-bottom: 1px solid var(--sand); position: sticky; top: 70px; background: var(--bg); z-index: 10; overflow-x: auto; scrollbar-width: none; }
+        .pub-sub-nav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 800; transition: color 0.3s; white-space: nowrap; cursor: pointer; }
+        .pub-sub-nav a:hover { color: var(--accent); }
+
+        .category-title { font-size: 2rem; color: var(--accent); margin: 6rem 0 2.5rem; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+        
+        .pub-item { display: grid; grid-template-columns: 100px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid #f1f5f9; transition: var(--transition); }
+        .pub-item:hover { transform: translateX(-10px); }
+        .pub-year { font-size: 1.8rem; font-weight: 900; color: var(--accent); opacity: 0.7; font-family: 'Rubik'; }
+        .pub-content h4 { font-size: 1.4rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem; }
+        .pub-content p { font-size: 1.15rem; font-weight: 400; color: var(--text); }
+        
+        .ltr-content { direction: ltr; unicode-bidi: isolate; text-align: left !important; font-family: 'Rubik', sans-serif; }
+        .ltr-content h4, .ltr-content p { text-align: left !important; }
+
+        .pub-links { margin-top: 1rem; display: flex; gap: 15px; }
+        .pub-link { text-decoration: none; color: var(--accent); font-size: 0.9rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+        .pub-link:hover { opacity: 0.7; }
+        /* Open access: the orange open-lock symbol */
+        .pub-link.oa::before { content: ''; display: inline-block; width: 12px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M5.4 15V8.4a4.6 4.6 0 0 1 9.2 0V9.2' fill='none' stroke='%23F68212' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='21' r='7' fill='none' stroke='%23F68212' stroke-width='2.6'/%3E%3Ccircle cx='10' cy='21' r='2.3' fill='%23F68212'/%3E%3C/svg%3E") no-repeat center / contain; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        
+        .pub-award-tag { display: inline-block; margin-top: 8px; font-size: 0.8rem; background: #fef3c7; padding: 4px 10px; border-radius: 4px; color: #92400e; font-weight: 800; margin-left: 5px; }
+        .pub-review-box { margin-top: 12px; padding: 12px 18px; border-right: 4px solid var(--sand); background: rgba(0,0,0,0.02); font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+        .status-label { display: inline-block; font-size: 0.85rem; color: var(--accent); font-weight: 900; margin-bottom: 1rem; border-right: 3px solid var(--accent); padding-right: 10px; }
+
+        footer { background: var(--primary-dark); color: white; padding: 10rem 2rem; text-align: center; }
+        .ex-libris { position: relative; width: 170px; aspect-ratio: 640 / 506; margin: 0 auto 3rem; opacity: 0.9; transition: transform 0.5s ease; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+        .ex-libris:hover { transform: translateY(-1px); }
+        .xl-art, .xl-layer { position: absolute; inset: 0; }
+        .xl-layer { background: #d9a441; -webkit-mask: url(../ex-libris.png) center / contain no-repeat; mask: url(../ex-libris.png) center / contain no-repeat; }
+        .xl-base { -webkit-mask-image: url(../ex-libris-base.png); mask-image: url(../ex-libris-base.png); }
+        .xl-patch { -webkit-mask-image: url(../ex-libris-patch.png); mask-image: url(../ex-libris-patch.png); opacity: 0; }
+        .xl-bird { -webkit-mask-image: url(../ex-libris-bird.png); mask-image: url(../ex-libris-bird.png); transform-origin: 82% 72%; }
+        .xl-base, .xl-patch, .xl-bird, .ex-libris.flying .xl-full { visibility: hidden; }
+        .ex-libris.flying .xl-base, .ex-libris.flying .xl-patch, .ex-libris.flying .xl-bird { visibility: visible; }
+        .xl-leaf { position: absolute; width: 16px; height: 16px; margin: -8px; color: #d9a441; pointer-events: none; }
+        .xl-leaf svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .xl-seed { position: absolute; left: 68%; top: 40%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #d9a441; pointer-events: none; }
+        footer h2 { font-size: 4rem; font-weight: 900; margin-bottom: 2rem; }
+        .footer-email { color: var(--accent); font-size: 2.5rem; text-decoration: none; font-family: 'Rubik', sans-serif; border-bottom: 2px solid var(--accent); }
+        .footer-socials { margin-top: 3.5rem; display: center; justify-content: center; gap: 40px; display: flex; }
+        .footer-socials a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 1.15rem; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: color 0.3s; }
+        .footer-socials a:hover { color: var(--accent); }
+        .footer-socials svg { width: 22px; height: 22px; fill: currentColor; }
+
+        /* Mobile Fixes */
+        @media (max-width: 600px) {
+            .content-body p, .book-description { text-align: start; hyphens: manual; }
+            .lang-toggle .lang-code { display: none; }
+            .lang-toggle { padding: 6px; }
+            .nav-home { display: none; }
+        }
+
+        @media (max-width: 950px) {
+            .nav-container { gap: 20px; row-gap: 10px; flex-wrap: wrap; padding: 0 10px; justify-content: center; width: 100%; }
+            .footer-email { font-size: 1.4rem; overflow-wrap: anywhere; }
+            footer h2 { font-size: 2.6rem; }
+            .nav-container::-webkit-scrollbar { display: none; }
+            .about-grid, .book-layout, .reception-container, .pub-item { grid-template-columns: 1fr; }
+            .sidebar-card { position: static; border-right: none; border-top: 4px solid var(--primary); }
+            .pub-item { gap: 1rem; }
+            .pub-year { font-size: 1.4rem; opacity: 1; }
+            .hero h1 { font-size: 3.5rem; }
+            .hero p { font-size: 1.5rem; }
+        }
+
+
+        /* Book reviews: a compact, expandable list (works in both directions) */
+        .pub-reviews { margin-top: 14px; font-size: 0.95rem; color: var(--muted); }
+        .pub-reviews summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 800; color: var(--accent); }
+        .ltr-content .pub-reviews summary { text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.75rem; }
+        .pub-reviews summary::-webkit-details-marker { display: none; }
+        .pub-reviews summary::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s; }
+        .pub-reviews[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+        .pub-reviews ul { list-style: none; margin: 10px 0 0; padding-inline-start: 18px; border-inline-start: 3px solid var(--sand); }
+        .pub-reviews li { margin: 5px 0; line-height: 1.5; }
+        .pub-reviews li strong { color: var(--primary); font-weight: 700; }
+        .pub-reviews li a { color: var(--accent); font-weight: 800; text-decoration: none; margin-inline-start: 4px; }
+        .pub-reviews li a::after { content: ' ↗'; }
+        .pub-reviews li a:hover { opacity: 0.7; }
+
+        /* Profile links shown as small logos */
+        .social-icons { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; }
+        .social-icons a { display: inline-flex; color: var(--muted); transition: color 0.3s, transform 0.3s; }
+        .social-icons a:hover, .social-icons a:focus-visible { color: var(--accent); transform: translateY(-2px); }
+        .social-icons svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+        footer .social-icons { justify-content: center; gap: 24px; }
+        footer .social-icons a { color: rgba(255,255,255,0.7); }
+        footer .social-icons a:hover, footer .social-icons a:focus-visible { color: var(--accent); }
+        footer .social-icons svg { width: 22px; height: 22px; }
+    </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+
+<nav id="nav">
+    <div class="nav-container">
+        <a data-target="hero" class="active nav-home">בית</a>
+        <a data-target="about">אודות</a>
+        <a data-target="book-section">מזרח חדש</a>
+        <a data-target="publications">פרסומים</a>
+        <div class="lang-menu">
+            <button type="button" class="lang-toggle" aria-expanded="false" aria-controls="lang-list" aria-label="שפה: עברית"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg><span class="lang-code">HE</span></button>
+            <ul class="lang-list" id="lang-list" hidden>
+                <li><a href="index.html" lang="en" hreflang="en">English</a></li>
+                <li><a href="he.html" lang="he" hreflang="he" aria-current="page">עברית</a></li>
+                <li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+                <li><a href="ar.html" lang="ar" hreflang="ar">العربية</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section id="hero" class="hero visible" style="opacity: 1; transform: translateY(0);">
+    <div>
+        <h1>ד"ר עמית לוי</h1>
+        <p>היסטוריה של ידע והגירה</p>
+    </div>
+    <div class="scroll-indicator">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+</section>
+
+<section id="about">
+    <div class="about-grid">
+        <aside class="sidebar-card">
+            <img src="../portrait.jpg" alt="ד״ר עמית לוי" class="profile-img" decoding="async">
+            <div class="interests-tag-cloud">
+                <span class="tag">היסטוריה של ידע</span>
+                <span class="tag">היסטוריה של המזרח התיכון</span>
+                <span class="tag">היסטוריה אימפריאלית</span>
+                <span class="tag">אירופה המודרנית</span>
+                <span class="tag">מדעי היהדות</span>
+                <span class="tag">לימודי ישראל</span>
+            </div>
+            <div class="sidebar-links">
+                <a href="mailto:amitlevy5@tauex.tau.ac.il">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    amitlevy5@tauex.tau.ac.il
+                </a>
+            </div>
+            <div class="social-icons" style="margin-top: 1.25rem;">
+                <a href="https://orcid.org/0000-0002-2286-8228" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a>
+                <a href="https://huji.academia.edu/AmitLevy" target="_blank" rel="noopener" aria-label="Academia.edu" title="Academia.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.033 21.18L13.77.459H7.869l1.049 2.623L1.836 21.18C1.574 22.098.787 22.23 0 22.361v1.18h6.82v-1.18C4.984 22.23 3.934 21.967 4.721 20c.131-.131.656-1.574 1.311-3.41h8.393l1.18 3.016c.131.525.262.918.262 1.311 0 1.049-.918 1.443-2.623 1.443v1.18H24v-1.18c-.918-.13-1.705-.393-1.967-1.18zM6.82 14.361a363.303 363.303 0 0 0 3.279-8.525l3.41 8.525H6.82z"/></svg></a>
+                <a href="https://www.linkedin.com/in/amit-levy-692a70ba" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                <a href="https://bsky.app/profile/amitlevy.me" target="_blank" rel="noopener" aria-label="Bluesky (@amitlevy.me)" title="Bluesky (@amitlevy.me)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg></a>
+                <a href="https://x.com/_amitlevy" target="_blank" rel="noopener" aria-label="X (@_amitlevy)" title="X (@_amitlevy)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+                <a href="https://www.facebook.com/amit.levy2" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+            </div>
+        </aside>
+        
+        <main class="content-body">
+            <h2>אודות</h2>
+            <p>אני עוסק בהיבטים תרבותיים ואינטלקטואליים בהיסטוריה המודרנית של המזרח התיכון, של אירופה ושל יהודים בשני המרחבים האלה, כמו גם בהיסטוריה אימפריאלית ובהיסטוריה גלובלית של ידע. מחקריי בוחנים כיצד רעיונות, פרקטיקות מחקר ומוסדות נודדים מעבר לגבולות ומתעצבים בהקשרים אימפריאליים וקולוניאליים, ומציעים נקודות מבט מרובות על תמורות אינטלקטואליות ומוסדיות בעת החדשה. אני מרצה בכיר בחוג להיסטוריה של המזרח התיכון ואפריקה באוניברסיטת תל אביב.</p>
+            <p>ספרי הראשון, <strong>מזרח חדש: מאוריינטליזם גרמני למזרחנות ישראלית</strong> (הוצאת מאגנס, 2024), עוקב אחר נדידתן של מסורות אקדמיות גרמניות אל הקשרים פוליטיים ותרבותיים חדשים, ואחר כינונם של לימודי האסלאם, הערבית והמזרח התיכון בירושלים ובישראל. הספר, שצמח מעבודת הדוקטור שלי, זכה בפרס איש-שלום מטעם יד יצחק בן-צבי. מהדורה אנגלית מעודכנת יצאה לאור בהוצאת אוניברסיטת ברנדייס וזכתה בפרס ג׳ורדן שניצר לספר ביכורים מטעם האגודה ללימודי היהדות (AJS).</p>
+        </main>
+    </div>
+</section>
+
+<section id="book-section" style="max-width: 1250px;">
+    <div class="book-layout">
+        <div class="book-info">
+            <span class="award-banner">זוכה פרס איש-שלום לשנת תשפ"ה</span>
+            <h2>מזרח חדש</h2>
+            <h3 style="font-weight: 400; font-size: 1.8rem; margin-bottom: 2rem; opacity: 0.9;">מאוריינטליזם גרמני למזרחנות ישראלית</h3>
+            
+            <div class="book-description">
+                <p><strong>מזרח חדש</strong> הוא מחקר היסטורי מעמיק על תולדות המזרחנות הציונית והישראלית. שורשיו של תחום הידע הזה – חקר הערבית, האסלאם וההיסטוריה של המזרח התיכון – באוניברסיטאות הגרמניות של המאה התשע-עשרה וראשית המאה העשרים: רוב מייסדיו בארץ היו יהודים-גרמנים שצמחו במסורת המזרחנית של מרכז אירופה, והם שהביאו את תחום הידע לאוניברסיטה העברית בירושלים, וממנה למערכת האקדמית כולה.</p>
+                <p style="margin-top:15px;">באמצעות ניתוח של תיעוד ארכיוני עשיר בגרמנית, בערבית, באנגלית ובעברית משרטט הספר את התהליך המורכב של הגירת הידע המזרחני מגרמניה לארץ תוך התמקדות בשאלה מה קרה למחקר, ולחוקרים עצמם, כאשר המפגש עם המזרח הפך מטקסטואלי-פילולוגי למפגש פיזי ממשי, רווי סתירות ומתחים, שברקע שלו הסכסוך היהודי-הערבי המתעצם.</p>
+            </div>
+
+            <a href="https://www.magnespress.co.il/book/A_New_Orient-8610" target="_blank" class="btn-gold">לרכישה בהוצאת מאגנס</a>
+        </div>
+        
+        <div class="book-visual">
+            <div class="book-cover-frame">
+                <img src="../cover-he.jpg" alt="עטיפת הספר מזרח חדש">
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: rgba(255,255,255,0.6);">ציונים לשבח: פרס שזר (תשפ"ד) ופרס עם ועולם (תשפ"ה)</p>
+        </div>
+    </div>
+
+    <div class="reception-container">
+        <div class="praise">
+            <h3>ביקורות נבחרות</h3>
+            <div class="blurb">
+                <p>"מכל הספרים שנכתבו על תולדות המזרחנות הישראלית, ספרו החדש של עמית לוי הוא המעמיק ביותר מבחינת עושר החומרים הארכיוניים ויכולתו להתמקד ביחידים המגלמים בגופם תהליכים היסטוריים ומבנים חברתיים. הספר מעולה, והקריאה בו מאלפת ומרתקת."</p>
+                <cite>פרופ' גיל אייל <span>אוניברסיטת קולומביה (בתוך "סוציולוגיה ישראלית")</span></cite>
+            </div>
+            <div class="blurb">
+                <p>"לוי מציג מחקר למדני, דקדקני, יסודי ומבוסס היטב. הוא אינו שופט את גיבוריו ההיסטוריים אלא מבקש להסבירם מתוך ההקשרים של רוח הזמן. מחקר מעמיק ומורכב המאיר פינה חשובה ומפתיעה בתולדות האקדמיה הישראלית."</p>
+                <cite>פרופ' יואב אלון <span>אוניברסיטת תל אביב (בתוך "ישראל")</span></cite>
+            </div>
+            <div class="blurb">
+                <p>"המחקר מעלה תרומה חשובה וחדשנית לגוף המחקר על אודות התגבשות המזרחנות האקדמית ומערכי הזיקה שנטוו בינה ובין מוסדות ממשלתיים. לוי חושף בפנינו ביד בוטחת ונדיבה תמונה מרתקת ודינמית של פעילות המכון למדעי המזרח."</p>
+                <cite>פרופ' מאיר חטינה <span>האוניברסיטה העברית בירושלים (בתוך "חידושים")</span></cite>
+            </div>
+        </div>
+
+        <div class="media-links">
+            <h3>ראיונות, הרצאות וביקורות</h3>
+            
+            <div style="margin-bottom: 2rem; background: #fff; padding: 10px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1858919235&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+                <div style="font-size: 11px; color: var(--muted); padding: 5px 10px; font-family: Assistant, sans-serif;">
+                    <a href="https://soundcloud.com/historia-il/299a" target="_blank" style="color: inherit; text-decoration: none;">היסטוריה גדולה, בקטנה: מזרחנות במנדט ובארץ עם ד"ר עמית לוי</a>
+                </div>
+            </div>
+
+            <a href="https://www.youtube.com/watch?v=xie7ruLUyko" target="_blank" rel="noopener" class="media-card">
+                <span class="media-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="13.5" height="13" rx="2"/><path d="M16 10.2l5.5-3.2v10l-5.5-3.2"/></svg></span>
+                <div>
+                    <h4>ערב לכבוד הספר במכון ליאו בק</h4>
+                    <p>בהשתתפות: יפעת וייס, חגית לבסקי, מוסטפא כבהא ויוחנן פרידמן. (23.12.2024)</p>
+                </div>
+            </a>
+            <a href="https://www.magnespress.co.il/book/A_New_Orient-8610" target="_blank" rel="noopener" class="media-card" style="border: 1px solid var(--accent);">
+                <span class="media-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2z"/><path d="M12 6.5v14"/></svg></span>
+                <div>
+                    <h4>ריכוז הביקורות המלא</h4>
+                    <p>כל הקישורים לביקורות האקדמיות והראיונות באתר הוצאת מאגנס.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="publications">
+    <div class="pub-header">
+        <h2>פרסומים</h2>
+        <input type="text" id="searchBar" placeholder="חיפוש בפרסומים..." onkeyup="filterPubs()" style="border: none; background: var(--sand); padding: 15px 25px; border-radius: 40px; font-family: 'Assistant'; font-size: 1.1rem; width: 350px; outline: none;">
+    </div>
+
+    <div class="pub-sub-nav">
+        <a data-target="cat-books">ספרים</a>
+        <a data-target="cat-peer">מאמרים שפיטים</a>
+        <a data-target="cat-volumes">פרסומים אקדמיים אחרים</a>
+        <a data-target="cat-catalogs">מגזינים ובלוגים</a>
+        <a data-target="cat-reviews">ביקורות</a>
+    </div>
+
+    <div id="cat-books" class="category">
+        <h3 class="category-title">ספרים</h3>
+        <div class="pub-item">
+            <div class="pub-year">2024</div>
+            <div class="pub-content">
+                <h4>מזרח חדש: מאוריינטליזם גרמני למזרחנות ישראלית</h4>
+                <p>ירושלים: הוצאת מאגנס.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <span class="pub-award-tag">פרס מרדכי איש שלום (יד יצחק בן-צבי)</span>
+                    <span class="pub-award-tag">ציון לשבח, פרס עם ועולם</span>
+                    <span class="pub-award-tag">ציון לשבח, פרס זלמן שזר</span>
+                </div>
+                <details class="pub-reviews">
+                    <summary>5 ביקורות</summary>
+                    <ul>
+                        <li><strong>גיל אייל</strong>, סוציולוגיה ישראלית 26, 1 (2025), עמ׳ 169–171</li>
+                        <li><strong>יואב אלון</strong>, ישראל 34 (2025), עמ׳ 207–211</li>
+                        <li><strong>חנן חריף</strong>, המזרח החדש 64 (2025), עמ׳ 275–278</li>
+                        <li><strong>מאיר חטינה</strong>, חידושים 27, 2 (2025), עמ׳ 247–252</li>
+                        <li><strong>יונתן מנדל</strong>, קריאות ישראליות 10 (2026), עמ׳ 272–276</li>
+                    </ul>
+                </details>
+                <div class="pub-links">
+                    <a href="https://www.magnespress.co.il/book/A_New_Orient-8610" target="_blank" rel="noopener" class="pub-link">↗ עמוד הספר במאגנס</a>
+                </div>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2024</div>
+            <div class="pub-content ltr-content">
+                <h4>A New Orient: From German Scholarship to Middle Eastern Studies in Israel</h4>
+                <p>Waltham, MA: Brandeis University Press. (Revised and updated English edition).</p>
+                <span class="pub-award-tag">Jordan Schnitzer First Book Publication Award (AJS)</span>
+                <details class="pub-reviews">
+                    <summary>6 reviews</summary>
+                    <ul>
+                        <li><strong>Sabine Mangold-Will</strong>, <em>Revue d’histoire des sciences humaines</em> 47 (2026): 241–44 <a href="https://journals.openedition.org/rhsh/12132?lang=en" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Nora Derbal</strong>, <em>Die Welt des Islams</em> 46 (2026) <a href="https://brill.com/view/journals/wdi/aop/article-10.1163-15700607-20262021/article-10.1163-15700607-20262021.xml" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Abraham Rubin</strong>, <em>AJS Review</em> 50, no. 1 (2026): 237–39 <a href="https://doi.org/10.2979/ajs.00018" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Lior Sternfeld</strong>, <em>Journal of Israeli History</em> (2026) <a href="https://doi.org/10.1080/13531042.2026.2719298" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Arie Dubnov</strong>, George L. Mosse Program in History Blog (2026) <a href="https://mosseprogram.wisc.edu/2026/06/19/dubnov/" target="_blank" rel="noopener">Read</a></li>
+                        <li><strong>Menachem Klein</strong>, <em>Studies in Contemporary Jewry</em> XXXV (2026): 375–76 <a href="https://doi.org/10.1093/oso/9780197855621.003.0035" target="_blank" rel="noopener">Read</a></li>
+                    </ul>
+                </details>
+                <div class="pub-links">
+                    <a href="https://brandeisuniversitypress.com/title/a-new-orient-from-german-scholarship-to-middle-eastern-studies-in-israel/" target="_blank" rel="noopener" class="pub-link">↗ Publisher Page</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cat-peer" class="category">
+        <h3 class="category-title">מאמרים ופרקים בכתבי עת וספרים שפיטים</h3>
+        <div class="pub-item">
+            <div class="pub-year">2026</div>
+            <div class="pub-content">
+                <h4>׳המשכיל הערבי כמו שהוא׳: סטודנטים מהר הצופים באוניברסיטה האמריקנית בביירות</h4>
+                <p>ציון צב, עמ׳ 67–89.</p>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2025</div>
+            <div class="pub-content ltr-content">
+                <h4>Whose Jewish History is it Anyway? Ideology and Practice in the Study of the Jewish Communities from the Islamic World in Nascent Israel</h4>
+                <p>(co-authored with Hanan Harif). Journal of Modern Jewish Studies 24, no. 2: 368–92.</p>
+                <div class="pub-links">
+                    <a href="https://www.tandfonline.com/doi/full/10.1080/14725886.2025.2462317" target="_blank" rel="noopener" class="pub-link oa" title="Open Access">Read<span class="sr-only"> (Open Access)</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2025</div>
+            <div class="pub-content ltr-content">
+                <h4>‘Send my regards to those working on the al-Balādhurī manuscript’: The Study of Arabic and Islam in Interwar Jerusalem as Intellectual Common Ground</h4>
+                <p>In Rachel Mairs et al. (eds.), Colonial Vocabularies: Teaching and Learning Arabic in Europe (Amsterdam: Amsterdam University Press), 159–86.</p>
+                <div class="pub-links">
+                    <a href="https://www.jstor.org/content/oa_chapter_edited/jj.24215737.11?seq=1" target="_blank" rel="noopener" class="pub-link oa" title="Open Access">Read<span class="sr-only"> (Open Access)</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2024</div>
+            <div class="pub-content">
+                <h4>׳דיסציפלינה שלמה, רבת פנים׳: הפולמוס על לימוד ההיסטוריה של יהודי ארצות האסלאם במכונים למדעי היהדות ולמדעי המזרח</h4>
+                <p>בתוך יפעת וייס ועוזי רבהון (עורכים), תולדות האוניברסיטה העברית בירושלים (מאגנס), עמ׳ 687–718.</p>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2024</div>
+            <div class="pub-content ltr-content">
+                <h4>Visualizing Farewell: A Jewish Soldier’s Return to Postwar Germany through Private Photography</h4>
+                <p>Jewish Culture and History 25, no. 2: 233–54.</p>
+                <div class="pub-links">
+                    <a href="https://www.tandfonline.com/doi/full/10.1080/1462169X.2024.2334169" target="_blank" rel="noopener" class="pub-link">↗ Read</a>
+                </div>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2024</div>
+            <div class="pub-content ltr-content">
+                <h4>Rediscovering the Goldziher Legacy in Jerusalem: Religion, Language, and History in the Making of a Hebrew University</h4>
+                <p>In H.J. Becker et al. (eds.), Building Bridges: Ignaz Goldziher and His Correspondents (Leiden: Brill), 139–64.</p>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2023</div>
+            <div class="pub-content ltr-content">
+                <h4>Conflicting German Orientalism: Zionist Arabists and Arab Scholars, 1926–1938</h4>
+                <p>British Journal of Middle Eastern Studies 50, no. 5: 1112–31.</p>
+                <div class="pub-links">
+                    <a href="https://www.tandfonline.com/doi/full/10.1080/13530194.2022.2064819" target="_blank" rel="noopener" class="pub-link">↗ Read</a>
+                </div>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2018</div>
+            <div class="pub-content ltr-content">
+                <h4>The Archive as Storyteller: Refractions of German-Jewish Oriental Studies Migration in Personal Archives</h4>
+                <p>Jahrbuch des Dubnow-Instituts / Dubnow Institute Yearbook XVII: 425–46.</p>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2016</div>
+            <div class="pub-content ltr-content">
+                <h4>A Man of Contention: Martin Plessner (1900–1973) and His Encounters with the Orient</h4>
+                <div class="pub-links">
+                    <a href="https://www.degruyter.com/document/doi/10.1515/naha-2016-0005/html" target="_blank" rel="noopener" class="pub-link">↗ Read</a>
+                </div>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2016</div>
+            <div class="pub-content">
+                <h4>'השייח': ניגודים ויזואליים ונרטיביים בדרך להבנת האוריינטליזם האמריקני בשלושה עשורי ניתוח</h4>
+                <p>סליל: כתב עת להיסטוריה, קולנוע וטלוויזיה 10 (2016), עמ' 39-57.</p>
+                <div class="pub-links">
+                    <a href="https://slil.huji.ac.il/sites/default/files/slil/files/04-the.sheik__0.pdf" target="_blank" rel="noopener" class="pub-link">📥 Download PDF</a>
+                </div>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2015</div>
+            <div class="pub-content">
+                <h4>׳מַעלֶש, נסתדר׳: ערבית בפולקלור הפלמ”ח של שנות הארבעים</h4>
+                <p>היה היה: במה צעירה להיסטוריה 11 (2015), עמ' 46-66.</p>
+                <div class="pub-links">
+                    <a href="https://openscholar.huji.ac.il/sites/default/files/hayohaya/files/11-3-levy.pdf" target="_blank" rel="noopener" class="pub-link">📥 Download PDF</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cat-volumes" class="category">
+        <h3 class="category-title">פרסומים אקדמיים אחרים</h3>
+        <div class="pub-item">
+            <div class="pub-year">2020</div>
+            <div class="pub-content ltr-content">
+                <h4>A Discipline in a Suitcase: The Scientific Nachlass of Josef Horovitz</h4>
+                <p>In Elisabeth Gallas et al. (eds.), Contested Heritage (Vandenhoeck & Ruprecht), 117–27.</p>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2016</div>
+            <div class="pub-content ltr-content">
+                <h4>Israel. Orientalist Collections at the National Library of Israel</h4>
+                <p>Geschichte der Germanistik 49/50: 147–48.</p>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2018</div>
+            <div class="pub-content ltr-content">
+                <h4>Der wissenschaftliche Nachlass von Josef Horovitz</h4>
+                <p>In: Deutsches Literaturarchiv Marbach (2018).</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="cat-catalogs" class="category">
+        <h3 class="category-title">מגזינים ובלוגים</h3>
+        <div class="pub-item">
+            <div class="pub-year">2024</div>
+            <div class="pub-content ltr-content">
+                <h4>Den Orient erforschen: Kontakte zwischen jüdischen und arabischen Gelehrten in der Mandatszeit</h4>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year">2018</div>
+            <div class="pub-content">
+                <h4>׳דרוש בעל סגנון טוב בערבית והיא שפת אמו׳: יצחק שמוש, המורה המזרחי הראשון במכון למדעי המזרח</h4>
+                <div class="pub-links">
+                    <a href="https://rosenzweig.huji.ac.il/book/%E2%80%9Cthere-need-native-quality-arabic-speaker%E2%80%9D-isaac-shamosh-first-oriental-lecturer" target="_blank" rel="noopener" class="pub-link">↗ Blog Post</a>
+                </div>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year text-label">--</div>
+            <div class="pub-content ltr-content">
+                <h4>German Heritage in Word Cards: The Concordance of Classical Arabic Poetry in Jerusalem</h4>
+                <div class="pub-links">
+                    <a href="https://mimeo.dubnow.de/german-heritage-in-word-cards/" target="_blank" rel="noopener" class="pub-link">↗ Blog Post</a>
+                </div>
+            </div>
+        </div>
+        <div class="pub-item">
+            <div class="pub-year text-label">--</div>
+            <div class="pub-content ltr-content">
+                <h4>Envisioning a Hebrew University: Ignác Goldziher on the University in Jerusalem</h4>
+                <div class="pub-links">
+                    <a href="https://mimeo.dubnow.de/envisioning-a-hebrew-university/" target="_blank" rel="noopener" class="pub-link">↗ Blog Post</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cat-reviews" class="category">
+        <h3 class="category-title">ביקורות</h3>
+        <div class="pub-item">
+            <div class="pub-year">2020</div>
+            <div class="pub-content">
+                <h4>ביקורת על Eyal Clyne, Orientalism, Zionism and Academic Practice</h4>
+                <p>המזרח החדש 59 (2020), עמ׳ 207–210.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="ex-libris" aria-hidden="true">
+        <div class="xl-art"><span class="xl-layer xl-full"></span><span class="xl-layer xl-base"></span><span class="xl-layer xl-patch"></span><span class="xl-layer xl-bird"></span></div>
+    </div>
+    <h2>נהיה בקשר?</h2>
+    <a href="mailto:amitlevy5@tauex.tau.ac.il" class="footer-email">amitlevy5@tauex.tau.ac.il</a>
+    <div class="footer-socials social-icons">
+        <a href="https://orcid.org/0000-0002-2286-8228" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a>
+        <a href="https://huji.academia.edu/AmitLevy" target="_blank" rel="noopener" aria-label="Academia.edu" title="Academia.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.033 21.18L13.77.459H7.869l1.049 2.623L1.836 21.18C1.574 22.098.787 22.23 0 22.361v1.18h6.82v-1.18C4.984 22.23 3.934 21.967 4.721 20c.131-.131.656-1.574 1.311-3.41h8.393l1.18 3.016c.131.525.262.918.262 1.311 0 1.049-.918 1.443-2.623 1.443v1.18H24v-1.18c-.918-.13-1.705-.393-1.967-1.18zM6.82 14.361a363.303 363.303 0 0 0 3.279-8.525l3.41 8.525H6.82z"/></svg></a>
+        <a href="https://www.linkedin.com/in/amit-levy-692a70ba" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://bsky.app/profile/amitlevy.me" target="_blank" rel="noopener" aria-label="Bluesky (@amitlevy.me)" title="Bluesky (@amitlevy.me)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg></a>
+        <a href="https://x.com/_amitlevy" target="_blank" rel="noopener" aria-label="X (@_amitlevy)" title="X (@_amitlevy)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+        <a href="https://www.facebook.com/amit.levy2" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+    </div>
+    <p style="margin-top: 5rem; opacity: 0.5; font-size: 0.95rem;">&copy; 2026 ד"ר עמית לוי. אוניברסיטת תל אביב.</p>
+</footer>
+
+<script>
+    // Globe language menu: open/close, close on outside click or Escape
+    document.querySelectorAll('.lang-menu').forEach(menu => {
+        const button = menu.querySelector('.lang-toggle');
+        const list = menu.querySelector('.lang-list');
+        const setOpen = open => { button.setAttribute('aria-expanded', open); list.hidden = !open; };
+        button.addEventListener('click', e => { e.stopPropagation(); setOpen(list.hidden); if (!list.hidden) list.querySelector('a').focus(); });
+        document.addEventListener('click', e => { if (!menu.contains(e.target)) setOpen(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { setOpen(false); button.focus(); } });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+    window.addEventListener('scroll', () => {
+        const winScroll = window.scrollY;
+        const nav = document.getElementById('nav');
+        const progressBar = document.getElementById('progress-bar');
+        
+        if (winScroll > 60) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if(progressBar) progressBar.style.width = (winScroll / height) * 100 + "%";
+
+        let current = "";
+        document.querySelectorAll('section').forEach(s => {
+            const sectionTop = s.offsetTop;
+            if (winScroll >= sectionTop - 350) current = s.getAttribute('id');
+        });
+        document.querySelectorAll('nav a').forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('data-target') === current) a.classList.add('active');
+        });
+    });
+
+    document.querySelectorAll('nav a, .pub-sub-nav a').forEach(a => {
+        a.addEventListener('click', (e) => {
+            const targetId = a.getAttribute('data-target');
+            if (targetId) {
+                e.preventDefault();
+                const target = document.getElementById(targetId);
+                if(target) {
+                    const headerOffset = 100;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    function filterPubs() {
+        const val = document.getElementById('searchBar').value.toLowerCase();
+        document.querySelectorAll('.pub-item').forEach(item => {
+            item.style.display = item.innerText.toLowerCase().includes(val) ? "grid" : "none";
+        });
+        document.querySelectorAll('.category').forEach(cat => {
+            cat.style.display = Array.from(cat.querySelectorAll('.pub-item')).some(i => i.style.display !== "none") ? "block" : "none";
+        });
+    }
+
+    window.onload = () => { document.querySelectorAll('section').forEach(s => s.classList.add('visible')); };
+</script>
+
+<script src="../ex-libris.js" defer></script>
+</body>
+</html>

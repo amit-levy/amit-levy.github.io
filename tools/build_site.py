@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""Build the redesigned site ("Ex Libris" design) into preview/.
+"""Build the whole site from tools/content.json:
 
-Content lives in tools/preview_content.json (one entry per language);
-this script renders the same template for en / he / de / ar.
+  - the current design ("Ex Libris") at the site root: index.html, he.html, de.html, ar.html
+  - the previous design, kept as a hidden backup, in classic/ (see tools/build_classic.py)
 
-    python3 tools/build_preview.py          # from the site root
+    python3 tools/build_site.py          # from anywhere
 """
 import hashlib, json, os, sys
 from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'preview')
-C = json.load(open(os.path.join(ROOT, 'tools', 'preview_content.json'), encoding='utf-8'))
+OUT = ROOT
+C = json.load(open(os.path.join(ROOT, 'tools', 'content.json'), encoding='utf-8'))
+C.pop('_readme', None)
+# lists that are identical on the English, German and Arabic pages are stored once, under "en"
+for _k in ('de', 'ar'):
+    C[_k]['quotes'] = [dict(q, read=C[_k]['readLabel']) for q in C['en']['quotes']]
+    C[_k]['praise'] = C['en']['praise']
+    C[_k]['allReviews'] = {'summary': C[_k]['allReviewsSummary'],
+                           'items': [dict(r, read=C[_k]['readLabel']) for r in C['en']['allReviews']['items']]}
 
 FILES = {'en': 'index.html', 'he': 'he.html', 'de': 'de.html', 'ar': 'ar.html'}
 LANGS = [('en', 'EN', 'English', "'Jost', sans-serif"), ('he', 'עב', 'עברית', "'Heebo', sans-serif"),
@@ -105,8 +112,9 @@ def pub_li(it, code):
         rev = ('<details class="revs sm"><summary>%s</summary><ul>%s</ul></details>'
                % (e(it['reviews']['summary']), ''.join(review_li(r) for r in it['reviews']['items'])))
     return ('<li class="pub"><span class="yr">%s</span><div><h4 class="t" dir="auto" style="font-weight:400">%s</h4>'
-            '<p class="d" dir="auto">%s</p>%s%s</div></li>'
-            % (e(it.get('year')), e(it['title']), e(it['desc']), '<div class="meta">%s</div>' % meta if meta else '', rev))
+            '%s%s%s</div></li>'
+            % (e(it.get('year')), it['title'], '<p class="d" dir="auto">%s</p>' % it['desc'] if it.get('desc') else '',
+               '<div class="meta">%s</div>' % meta if meta else '', rev))
 
 
 def publications(t, code, arrow):
@@ -158,7 +166,6 @@ def page(code):
 
     w('<!DOCTYPE html>\n<html lang="%s" dir="%s" class="no-js">\n<head>' % (t['htmlLang'], t['dir']))
     w('<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">')
-    w('<meta name="robots" content="noindex, nofollow">')
     w("<script>document.documentElement.classList.replace('no-js','js')</script>")
     w(t['head'])
     w('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
@@ -207,8 +214,8 @@ def page(code):
         w('<p class="eyebrow" style="margin:18px 0 0">%s</p>' % e(t['specHeading']))
     w('<div class="tags">%s</div></div>' % ''.join('<span class="tag">%s</span>' % e(x) for x in t['tags']))
     w('<div style="grid-column:span 2;max-width:720px">')
-    for para in t['aboutSegs']:
-        w('<p>%s</p>' % ''.join(('<em>%s</em>' if s.get('it') else '%s') % e(s['t']) for s in para))
+    for para in t['aboutHtml']:
+        w('<p>%s</p>' % para)
     w('</div></section>')
 
     # book
@@ -216,7 +223,7 @@ def page(code):
     if t.get('hebrewCover'):
         w('<img class="cover" src="%s" alt="%s" width="760" height="1163" style="aspect-ratio:760/1163" loading="lazy">' % (HE_COVER, e(t['coverAlt'])))
     else:
-        w('<img class="cover" src="../book-cover.jpg" alt="%s" width="380" height="570" loading="lazy">' % e(t['coverAlt']))
+        w('<img class="cover" src="book-cover.jpg" alt="%s" width="380" height="570" loading="lazy">' % e(t['coverAlt']))
     w('<div style="display:flex;flex-direction:column;gap:26px">')
     w('<span class="award">%s%s</span>' % (AWARD_SVG, e(t['banner'])))
     w('<h2 class="cap">%s</h2>' % e(t['bookTitle']))
@@ -227,8 +234,8 @@ def page(code):
         w('<p style="margin:0;font-size:26px;line-height:1.45;color:#2D6863">%s</p>' % e(t['bookSub']))
     if t.get('publisher'):
         w('<p class="eyebrow" style="margin:0;color:#4A5656">%s</p>' % e(t['publisher']))
-    for bp in t['bookParas']:
-        w('<p style="margin:0;font-size:calc(20px * var(--bscale, 1));line-height:1.7;color:#384545;max-width:580px">%s</p>' % e(bp))
+    for bp in t['bookHtml']:
+        w('<p style="margin:0;font-size:calc(20px * var(--bscale, 1));line-height:1.7;color:#384545;max-width:580px">%s</p>' % bp)
     if t.get('awardNote'):
         w('<p style="margin:0;font-size:18px;color:#A9440F">%s</p>' % e(t['awardNote']))
     w('<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><a class="btn" href="%s"%s>%s <span aria-hidden="true">%s</span></a></div>'
@@ -282,8 +289,10 @@ def page(code):
 
 
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True)
     for code, fn in FILES.items():
         with open(os.path.join(OUT, fn), 'w', encoding='utf-8') as fh:
             fh.write(page(code))
-        print('wrote preview/' + fn)
+        print('wrote ' + fn)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_classic
+    build_classic.build(C, ROOT)
