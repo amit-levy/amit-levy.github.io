@@ -227,7 +227,15 @@
         .status-label { display: inline-block; font-size: 0.85rem; color: var(--accent); font-weight: 900; margin-bottom: 1rem; border-right: 3px solid var(--accent); padding-right: 10px; }
 
         footer { background: var(--primary-dark); color: white; padding: 10rem 2rem; text-align: center; }
-        .ex-libris { width: 170px; aspect-ratio: 640 / 506; margin: 0 auto 3rem; background: #d9a441; opacity: 0.9; -webkit-mask: url(ex-libris.png) center / contain no-repeat; mask: url(ex-libris.png) center / contain no-repeat; }
+        .ex-libris { position: relative; width: 170px; aspect-ratio: 640 / 506; margin: 0 auto 3rem; opacity: 0.9; cursor: pointer; transition: transform 0.3s ease; -webkit-tap-highlight-color: transparent; }
+        .ex-libris:hover { transform: translateY(-3px); }
+        .xl-art, .xl-layer { position: absolute; inset: 0; }
+        .xl-layer { background: #d9a441; -webkit-mask: url(ex-libris.png) center / contain no-repeat; mask: url(ex-libris.png) center / contain no-repeat; }
+        .xl-base { -webkit-mask-image: url(ex-libris-base.png); mask-image: url(ex-libris-base.png); }
+        .xl-bird { -webkit-mask-image: url(ex-libris-bird.png); mask-image: url(ex-libris-bird.png); transform-origin: 82% 72%; }
+        .xl-base, .xl-bird, .ex-libris.flying .xl-full { visibility: hidden; }
+        .ex-libris.flying .xl-base, .ex-libris.flying .xl-bird { visibility: visible; }
+        .xl-seed { position: absolute; left: 68%; top: 40%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #d9a441; pointer-events: none; }
         footer h2 { font-size: 4rem; font-weight: 900; margin-bottom: 2rem; }
         .footer-email { color: var(--accent); font-size: 2.5rem; text-decoration: none; font-family: 'Rubik', sans-serif; border-bottom: 2px solid var(--accent); }
         .footer-socials { margin-top: 3.5rem; display: center; justify-content: center; gap: 40px; display: flex; }
@@ -641,7 +649,9 @@
 </section>
 
 <footer>
-    <div class="ex-libris" aria-hidden="true"></div>
+    <div class="ex-libris" aria-hidden="true">
+        <div class="xl-art"><span class="xl-layer xl-full"></span><span class="xl-layer xl-base"></span><span class="xl-layer xl-bird"></span></div>
+    </div>
     <h2>נהיה בקשר?</h2>
     <a href="mailto:amitlevy5@tauex.tau.ac.il" class="footer-email">amitlevy5@tauex.tau.ac.il</a>
     <div class="footer-socials social-icons">
@@ -722,5 +732,6 @@
     window.onload = () => { document.querySelectorAll('section').forEach(s => s.classList.add('visible')); };
 </script>
 
+<script src="ex-libris.js" defer></script>
 </body>
 </html>

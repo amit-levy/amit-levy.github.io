@@ -649,7 +649,15 @@
 
         /* --- Footer --- */
         footer { background: var(--primary); color: rgba(255,255,255,0.5); padding: 8rem 1.5rem; text-align: center; }
-        .ex-libris { width: 170px; aspect-ratio: 640 / 506; margin: 0 auto 3rem; background: #d9a441; opacity: 0.9; -webkit-mask: url(ex-libris.png) center / contain no-repeat; mask: url(ex-libris.png) center / contain no-repeat; }
+        .ex-libris { position: relative; width: 170px; aspect-ratio: 640 / 506; margin: 0 auto 3rem; opacity: 0.9; cursor: pointer; transition: transform 0.3s ease; -webkit-tap-highlight-color: transparent; }
+        .ex-libris:hover { transform: translateY(-3px); }
+        .xl-art, .xl-layer { position: absolute; inset: 0; }
+        .xl-layer { background: #d9a441; -webkit-mask: url(ex-libris.png) center / contain no-repeat; mask: url(ex-libris.png) center / contain no-repeat; }
+        .xl-base { -webkit-mask-image: url(ex-libris-base.png); mask-image: url(ex-libris-base.png); }
+        .xl-bird { -webkit-mask-image: url(ex-libris-bird.png); mask-image: url(ex-libris-bird.png); transform-origin: 82% 72%; }
+        .xl-base, .xl-bird, .ex-libris.flying .xl-full { visibility: hidden; }
+        .ex-libris.flying .xl-base, .ex-libris.flying .xl-bird { visibility: visible; }
+        .xl-seed { position: absolute; left: 68%; top: 40%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #d9a441; pointer-events: none; }
         footer h2 { font-family: 'Playfair Display', serif; color: white; font-size: 3rem; margin-bottom: 2.5rem; line-height: 1; }
         .footer-contact { margin-top: 2.5rem; }
         .footer-email { color: white; font-size: 1.8rem; text-decoration: none; font-weight: 300; display: inline-block; position: relative; padding-bottom: 10px; overflow-wrap: anywhere; }
@@ -941,7 +949,9 @@
 </main>
 
 <footer>
-    <div class="ex-libris" aria-hidden="true"></div>
+    <div class="ex-libris" aria-hidden="true">
+        <div class="xl-art"><span class="xl-layer xl-full"></span><span class="xl-layer xl-base"></span><span class="xl-layer xl-bird"></span></div>
+    </div>
     <h2>Kontakt</h2>
     <p>Anfragen zu Forschungskooperationen oder zu <i>A New Orient</i>.</p>
     <div class="footer-contact">
@@ -1028,5 +1038,6 @@
     });
 </script>
 
+<script src="ex-libris.js" defer></script>
 </body>
 </html>
