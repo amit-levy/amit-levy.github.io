@@ -243,7 +243,13 @@
        "desc": "In H.J. Becker et al. (eds.), Building Bridges: Ignaz Goldziher and His Correspondents (Leiden: Brill), 139–64.",
        "awards": [],
        "reviews": null,
-       "links": []
+       "links": [
+        {
+         "label": "Read here",
+         "href": "https://doi.org/10.1163/9789004690592_006",
+         "kind": "web"
+        }
+       ]
       },
       {
        "year": "2023",
@@ -265,7 +271,13 @@
        "desc": "Jahrbuch des Dubnow-Instituts / Dubnow Institute Yearbook XVII: 425–46.",
        "awards": [],
        "reviews": null,
-       "links": []
+       "links": [
+        {
+         "label": "Read here",
+         "href": "https://doi.org/10.13109/9783666370809.425",
+         "kind": "web"
+        }
+       ]
       },
       {
        "year": "2016",
@@ -865,7 +877,13 @@
        "desc": "In H.J. Becker et al. (eds.), Building Bridges: Ignaz Goldziher and His Correspondents (Leiden: Brill), 139–64.",
        "awards": [],
        "reviews": null,
-       "links": [],
+       "links": [
+        {
+         "label": "Read",
+         "href": "https://doi.org/10.1163/9789004690592_006",
+         "kind": "pub-link"
+        }
+       ],
        "ltr": true
       },
       {
@@ -889,7 +907,13 @@
        "desc": "Jahrbuch des Dubnow-Instituts / Dubnow Institute Yearbook XVII: 425–46.",
        "awards": [],
        "reviews": null,
-       "links": [],
+       "links": [
+        {
+         "label": "Read",
+         "href": "https://doi.org/10.13109/9783666370809.425",
+         "kind": "pub-link"
+        }
+       ],
        "ltr": true
       },
       {
