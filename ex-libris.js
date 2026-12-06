@@ -31,7 +31,7 @@
     // 2. The diamond turns once around, with a little overshoot.
     function spin() {
         return art.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }],
-            { duration: 2000, easing: 'cubic-bezier(.6, -0.25, .3, 1.25)' }).finished;
+            { duration: 2000, easing: 'cubic-bezier(.6, -0.25, .24, 1.25)' }).finished;
     }
 
     // 3. The open pomegranate shakes and spills its seeds.
